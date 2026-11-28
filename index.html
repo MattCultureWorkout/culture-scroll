@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Culture Scroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un fil d'ado, direct et sans chichi, chaque source nommée
+   IDEA: le fil TikTok : une vidéo par écran, un « à retenir » après chaque vidéo, un quiz toutes les 3 vidéos
+   PICTURE: la vidéo au centre de l'écran, sur un aplat de couleur propre à chaque sujet
+   COLOUR and TYPE: aplats profonds par sujet, jaune vif pour l'action, titres Anton, texte Archivo
+   LAYOUT: écrans plein format qui s'aimantent, rien d'autre que le contenu */
+:root{color-scheme:dark;--y:#ffe14d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+.feed{height:100dvh;width:min(100vw,520px);margin:0 auto;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#0d0d10}
+.feed::-webkit-scrollbar{display:none}
+.card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--c,#101015);display:flex;flex-direction:column;justify-content:center;padding:calc(54px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100vw,520px);z-index:4;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:4px;background:linear-gradient(rgba(0,0,0,.5),transparent);pointer-events:none}
+.top i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
+.top i.on{background:#fff}
+.kick{font-size:13px;font-weight:800;opacity:.75}
+h2{font:clamp(32px,9.5vw,44px)/1.03 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 14px;text-wrap:balance}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid a{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:800;background:rgba(0,0,0,.35)}
+.vid a span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.6)}
+.vid svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.src{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;font-size:13px;font-weight:600;background:rgba(0,0,0,.3);padding:6px 11px;border-radius:20px;margin-top:14px}
+.src:before{content:"";width:7px;height:7px;border-radius:50%;background:#5be37d}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.more a{flex:1 1 150px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font:700 13px Archivo,system-ui,sans-serif;padding:6px 10px}
+.hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;opacity:.5}
+.ret{background:#15151b}
+.ret .box{border-left:4px solid var(--y);padding:4px 0 4px 16px}
+.ret .lab{font:22px/1 Anton,sans-serif;color:var(--y);text-transform:uppercase;letter-spacing:.02em}
+.ret h3{font:28px/1.1 Anton,sans-serif;text-transform:uppercase;margin:8px 0 12px}
+.ret p{font-size:18px;line-height:1.5;margin:0}
+.ret .key{display:inline-block;margin-top:16px;font:30px/1 Anton,sans-serif;background:var(--y);color:#111;padding:6px 12px;border-radius:8px}
+.quiz{background:#1b1430;justify-content:flex-start;overflow-y:auto}
+.quiz h2{margin-top:10px}
+.qq{margin:0 0 18px}
+.qq p{font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:600 15px Archivo,system-ui,sans-serif;text-align:left;padding:10px 14px;cursor:pointer}
+.opt.ok{border-color:#5be37d;background:rgba(91,227,125,.2)}
+.opt.ko{border-color:#ff5d6c;background:rgba(255,93,108,.16)}
+.opt:disabled{cursor:default}
+.intro,.end{background:#101015}
+.intro h1,.end h1{font:clamp(46px,14vw,70px)/.95 Anton,sans-serif;text-transform:uppercase;margin:0 0 16px}
+.intro p,.end p{opacity:.85;margin:0 0 10px;font-size:17px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--y);color:#111;font:800 17px Archivo,system-ui,sans-serif;margin-top:14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<main class="feed" id="feed"></main>
+<script>
+{
+/* Le « book » : modifier cette liste suffit pour changer le contenu. */
+const B=[
+ {t:'Socrate',k:'Philosophie',c:'#6b4a1f',v:'AzcZiQswnVI',src:'Socratica Français',key:'399 av. J.-C.',
+  r:'Socrate a vécu à Athènes au Ve siècle av. J.-C. Il n’a rien écrit : on le connaît surtout par son disciple Platon. Sa méthode : poser des questions pour faire réfléchir. Il est condamné à mort en 399 av. J.-C.',
+  q:['Socrate n’a rien écrit. Comment connaît-on sa pensée ?',['Par ses livres','Par ses disciples, surtout Platon','Par des inscriptions'],1]},
+ {t:'Charles Martel',k:'Histoire · Moyen Âge',c:'#3d4a2a',v:'H6x6I1Tj-j0',src:'France Télévisions · ICI Nouvelle-Aquitaine',key:'732',
+  r:'En 732, près de Poitiers, Charles Martel, qui dirige le royaume des Francs, arrête une armée venue d’Al-Andalus, l’Espagne musulmane. La bataille a ensuite été beaucoup mythifiée. Son petit-fils, Charlemagne, devient empereur en 800.',
+  q:['Quel lien entre Charles Martel et Charlemagne ?',['C’est son grand-père','C’est son père','Aucun'],0]},
+ {t:'Jeanne d’Arc',k:'Histoire · Moyen Âge',c:'#2a3f6b',v:'HAI1q4uL5hE',src:'Nota Bene',key:'1429',
+  r:'En 1429, en pleine guerre de Cent Ans contre les Anglais, Jeanne d’Arc libère Orléans, puis fait sacrer Charles VII à Reims. Capturée en 1430, elle est brûlée à Rouen en 1431.',
+  q:['Où Charles VII est-il sacré roi grâce à Jeanne d’Arc ?',['À Paris','À Orléans','À Reims'],2]},
+ {t:'La Joconde',k:'Art · Renaissance',c:'#4a3a24',v:'iLi7dFIzsrI',src:'TV5 Monde · Quelle Histoire',key:'vers 1503',more:[['dB91UwZ_yo8','Pour aller plus loin : Stéphane Bern']],
+  r:'Léonard de Vinci commence la Joconde vers 1503, à Florence. Elle représenterait Lisa Gherardini. Léonard finit sa vie en France, invité par François Ier. Le tableau est aujourd’hui au Louvre.',
+  q:['Où peut-on voir la Joconde aujourd’hui ?',['Au Louvre, à Paris','Aux Offices, à Florence','Au Prado, à Madrid'],0]},
+ {t:'Le sacre de Napoléon',k:'Histoire',c:'#1b2a6b',v:'94n39duS1v0',src:'TV5 Monde · Quelle Histoire',key:'1804',more:[['F531O_lbrzE','Bonus : le tableau de David (Grand Palais)']],
+  r:'Le 2 décembre 1804, à Notre-Dame de Paris, Napoléon se couronne lui-même empereur, en présence du pape. C’est 15 ans après la Révolution de 1789. La même année, il crée le Code civil.',
+  q:['Qui pose la couronne sur la tête de Napoléon ?',['Le pape','Napoléon lui-même','Joséphine'],1]},
+ {t:'Darwin et l’évolution',k:'Sciences',c:'#1f5a3c',v:'tPD2JI8J5SI',src:'1 jour, 1 question',key:'1859',more:[['X91tEaZgnwU','Bonus : Tu mourras moins bête (ARTE)']],
+  r:'En 1859, Darwin publie « L’Origine des espèces ». Les espèces évoluent par sélection naturelle : les individus les mieux adaptés à leur milieu survivent et se reproduisent davantage.',
+  q:['Quel mécanisme Darwin a-t-il mis en évidence ?',['La génération spontanée','La sélection naturelle','L’hérédité des caractères acquis'],1]},
+ {t:'Le Débarquement',k:'Histoire · Seconde Guerre mondiale',c:'#41474f',v:'SM_JtyGy6iA',src:'RFI',key:'6 juin 1944',
+  r:'Le 6 juin 1944, le « Jour J », les Alliés débarquent en Normandie : c’est l’opération Overlord. Paris est libéré en août 1944, et la guerre s’achève en Europe en mai 1945.',
+  q:['Quel était le nom de code du Débarquement ?',['Barbarossa','Overlord','Market Garden'],1]},
+ {t:'La Ve République',k:'Institutions',c:'#24396b',v:'4ge_NtiXI-o',src:'Vie publique',key:'1958',
+  r:'En 1958, pendant la guerre d’Algérie, de Gaulle revient au pouvoir. La nouvelle Constitution est adoptée par référendum. Depuis 1962, le président est élu directement par les Français.',
+  q:['Comment la Constitution de 1958 a-t-elle été adoptée ?',['Par référendum','Par l’Assemblée seule','Par décret'],0]},
+ {t:'La chute du mur de Berlin',k:'Histoire · Guerre froide',c:'#5a2430',v:'JSAKJuxBiTM',src:'Lumni · La Grande Explication',key:'9 nov. 1989',
+  r:'Construit en 1961, le Mur coupait Berlin en deux, entre l’Est communiste et l’Ouest. Il tombe le 9 novembre 1989. L’Allemagne est réunifiée en 1990, et l’URSS disparaît en 1991.',
+  q:['En quelle année le mur avait-il été construit ?',['1945','1961','1975'],1]},
+ {t:'L’inflation',k:'Économie',c:'#6b2a57',v:'Z6di5cB097o',src:'Lumni · Décod’Actu',key:'≈ 2 %',more:[['BAf2LOFhEeQ','Pour aller plus loin : Banque de France']],
+  r:'L’inflation, c’est la hausse générale et durable des prix : avec le même argent, on achète moins. En France, l’Insee la mesure. La Banque centrale européenne vise environ 2 % par an.',
+  q:['L’inflation est de 5 % et ton salaire ne bouge pas. Ton pouvoir d’achat…',['Augmente','Baisse','Ne change pas'],1]}
+];
+const QUIZ_EVERY=3;
+const EMBED=!/claude|anthropic/.test(location.hostname);
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+
+/* Construction du fil : vidéo, à retenir, et un quiz toutes les QUIZ_EVERY vidéos */
+const items=[{type:'intro'}];
+B.forEach((b,i)=>{items.push({type:'vid',i},{type:'ret',i});
+ if((i+1)%QUIZ_EVERY===0||i===B.length-1){const from=Math.floor(i/QUIZ_EVERY)*QUIZ_EVERY;items.push({type:'quiz',ids:B.slice(from,i+1).map((_,j)=>from+j)})}});
+items.push({type:'end'});
+
+const feed=document.getElementById('feed');
+feed.innerHTML=items.map((it,n)=>{
+ if(it.type==='intro')return `<section class="card intro" data-n="${n}"><h1>Culture Scroll</h1><p>Des vidéos courtes de sources fiables, un « à retenir » après chacune, et un petit quiz toutes les ${QUIZ_EVERY} vidéos.</p><p>Glisse vers le haut ↑</p></section>`;
+ if(it.type==='end')return `<section class="card end" data-n="${n}"><h1>C’est tout pour aujourd’hui</h1><p>${B.length} vidéos vues. La suite bientôt.</p><button class="go" id="again">Revoir depuis le début</button></section>`;
+ if(it.type==='vid'){const b=B[it.i];return `<section class="card" data-n="${n}" data-v="${b.v}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid">${EMBED?'':`<a href="${yt(b.v)}" target="_blank" rel="noopener"><span>${PLAY}</span></a>`}</div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}<div class="hint">Glisse ↑</div></section>`}
+ if(it.type==='ret'){const b=B[it.i];return `<section class="card ret" data-n="${n}"><div class="box"><div class="lab">À retenir</div><h3>${b.t}</h3><p>${b.r}</p><span class="key">${b.key}</span></div><div class="hint">Glisse ↑</div></section>`}
+ return `<section class="card quiz" data-n="${n}"><div class="kick">Quiz</div><h2>Tu t’en souviens ?</h2>${it.ids.map(i=>{const [q,o]=B[i].q;return `<div class="qq" data-i="${i}"><p>${q}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${x}</button>`).join('')}</div></div>`}).join('')}</section>`;
+}).join('');
+
+document.getElementById('top').innerHTML=items.map(()=>'<i></i>').join('');
+const bars=[...document.querySelectorAll('#top i')];
+
+feed.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(o){const qq=o.closest('.qq');if(qq.dataset.done)return;qq.dataset.done=1;
+  const ok=B[+qq.dataset.i].q[2];qq.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===ok)b.classList.add('ok');else if(b===o)b.classList.add('ko')});return}
+ if(e.target.id==='again')feed.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* N'insère le lecteur YouTube que sur l'écran visible, et le retire en le quittant (la vidéo s'arrête). */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ const c=e.target,n=+c.dataset.n;
+ if(e.isIntersecting){bars.forEach((b,k)=>b.classList.toggle('on',k<=n));
+  if(EMBED&&c.dataset.v){const box=c.querySelector('.vid');if(!box.firstChild)box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.v}?rel=0&playsinline=1&modestbranding=1" title="${c.querySelector('h2').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}}
+ else if(EMBED&&c.dataset.v){c.querySelector('.vid').innerHTML=''}
+}),{threshold:.6});
+feed.querySelectorAll('.card').forEach(c=>io.observe(c));
+}
+</script>
+</body>
+</html>
