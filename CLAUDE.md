@@ -8,6 +8,8 @@ Tout en français avec l'utilisateur. Règles de production et de droits : dép�
   avec le champ `cred:` (bouton « Sources et crédits »).
 - Vidéo YouTube de tiers : seulement si elle figure au statut VÉRIFIÉ dans `sources_tierces.json`
   (chaîne du titulaire des droits ou chaîne officielle autorisée, intégration permise).
+  Décision de l'éditeur (29/11/2026) : les 13 vidéos YouTube actuelles (« EN LIGNE AVANT CONTRÔLE ») sont provisoires et
+  seront remplacées par des capsules Culture Workout ; leur audit juridique est abandonné, ne pas les vérifier.
 - Le déploiement (`.github/workflows/pages.yml` → `outils/verifier_appli.py`) refuse sinon. Rien sur `main` sans validation de l'utilisateur.
 
 Portabilité : l'appli est statique ; pour changer d'hébergeur (commercialisation : GitHub Pages n'est pas prévu pour un
