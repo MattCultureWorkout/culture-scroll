@@ -25,6 +25,9 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.5 Archivo,
 .kick{font-size:13px;font-weight:800;opacity:.75}
 h2{font:clamp(32px,9.5vw,44px)/1.03 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 14px;text-wrap:balance}
 .vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.vid.v916{aspect-ratio:9/16;width:auto;height:min(calc(100dvh - 250px),calc((100vw - 36px)*16/9));max-width:100%;margin:0 auto}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.card.tall h2{font-size:clamp(26px,7.5vw,34px);margin:4px 0 10px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid a{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:800;background:rgba(0,0,0,.35)}
 .vid a span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.6)}
@@ -75,9 +78,9 @@ const B=[
  {t:'La Joconde',k:'Art · Renaissance',c:'#4a3a24',v:'iLi7dFIzsrI',src:'TV5 Monde · Quelle Histoire',key:'vers 1503',more:[['dB91UwZ_yo8','Pour aller plus loin : Stéphane Bern']],
   r:'Léonard de Vinci commence la Joconde vers 1503, à Florence. Elle représenterait Lisa Gherardini. Léonard finit sa vie en France, invité par François Ier. Le tableau est aujourd’hui au Louvre.',
   q:['Où peut-on voir la Joconde aujourd’hui ?',['Au Louvre, à Paris','Aux Offices, à Florence','Au Prado, à Madrid'],0]},
- {t:'Le sacre de Napoléon',k:'Histoire',c:'#1b2a6b',v:'94n39duS1v0',src:'TV5 Monde · Quelle Histoire',key:'1804',more:[['F531O_lbrzE','Bonus : le tableau de David (Grand Palais)']],
-  r:'Le 2 décembre 1804, à Notre-Dame de Paris, Napoléon se couronne lui-même empereur, en présence du pape. C’est 15 ans après la Révolution de 1789. La même année, il crée le Code civil.',
-  q:['Qui pose la couronne sur la tête de Napoléon ?',['Le pape','Napoléon lui-même','Joséphine'],1]},
+ {t:'Napoléon Bonaparte',k:'Histoire · Culture Workout',c:'#1b2a6b',mp4:'videos/napoleon.mp4',poster:'videos/napoleon.jpg',src:'Culture Workout',key:'1769 – 1821',more:[['F531O_lbrzE','Bonus : le Sacre de David (Grand Palais)']],
+  r:'Né en Corse en 1769, Napoléon prend le pouvoir après la Révolution (coup d’État de 1799) et devient empereur en 1804. Il domine l’Europe, crée le Code civil, les lycées et les préfets. Battu à Waterloo en 1815, il meurt en exil à Sainte-Hélène en 1821.',
+  q:['En quelle année Napoléon est-il définitivement battu à Waterloo ?',['1804','1812','1815'],2]},
  {t:'Darwin et l’évolution',k:'Sciences',c:'#1f5a3c',v:'tPD2JI8J5SI',src:'1 jour, 1 question',key:'1859',more:[['X91tEaZgnwU','Bonus : Tu mourras moins bête (ARTE)']],
   r:'En 1859, Darwin publie « L’Origine des espèces ». Les espèces évoluent par sélection naturelle : les individus les mieux adaptés à leur milieu survivent et se reproduisent davantage.',
   q:['Quel mécanisme Darwin a-t-il mis en évidence ?',['La génération spontanée','La sélection naturelle','L’hérédité des caractères acquis'],1]},
@@ -109,7 +112,8 @@ const feed=document.getElementById('feed');
 feed.innerHTML=items.map((it,n)=>{
  if(it.type==='intro')return `<section class="card intro" data-n="${n}"><h1>Culture Scroll</h1><p>Des vidéos courtes de sources fiables, un « à retenir » après chacune, et un petit quiz toutes les ${QUIZ_EVERY} vidéos.</p><p>Glisse vers le haut ↑</p></section>`;
  if(it.type==='end')return `<section class="card end" data-n="${n}"><h1>C’est tout pour aujourd’hui</h1><p>${B.length} vidéos vues. La suite bientôt.</p><button class="go" id="again">Revoir depuis le début</button></section>`;
- if(it.type==='vid'){const b=B[it.i];return `<section class="card" data-n="${n}" data-v="${b.v}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid">${EMBED?'':`<a href="${yt(b.v)}" target="_blank" rel="noopener"><span>${PLAY}</span></a>`}</div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}<div class="hint">Glisse ↑</div></section>`}
+ if(it.type==='vid'){const b=B[it.i];if(b.mp4)return `<section class="card tall" data-n="${n}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid v916"><video src="${b.mp4}" poster="${b.poster||''}" controls playsinline preload="none"></video></div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}</section>`;
+  return `<section class="card" data-n="${n}" data-v="${b.v}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid">${EMBED?'':`<a href="${yt(b.v)}" target="_blank" rel="noopener"><span>${PLAY}</span></a>`}</div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}<div class="hint">Glisse ↑</div></section>`}
  if(it.type==='ret'){const b=B[it.i];return `<section class="card ret" data-n="${n}"><div class="box"><div class="lab">À retenir</div><h3>${b.t}</h3><p>${b.r}</p><span class="key">${b.key}</span></div><div class="hint">Glisse ↑</div></section>`}
  return `<section class="card quiz" data-n="${n}"><div class="kick">Quiz</div><h2>Tu t’en souviens ?</h2>${it.ids.map(i=>{const [q,o]=B[i].q;return `<div class="qq" data-i="${i}"><p>${q}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${x}</button>`).join('')}</div></div>`}).join('')}</section>`;
 }).join('');
@@ -129,6 +133,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
  if(e.isIntersecting){bars.forEach((b,k)=>b.classList.toggle('on',k<=n));
   if(EMBED&&c.dataset.v){const box=c.querySelector('.vid');if(!box.firstChild)box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.v}?rel=0&playsinline=1&modestbranding=1" title="${c.querySelector('h2').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}}
  else if(EMBED&&c.dataset.v){c.querySelector('.vid').innerHTML=''}
+ else{const v=c.querySelector('video');if(v&&!v.paused)v.pause()}
 }),{threshold:.6});
 feed.querySelectorAll('.card').forEach(c=>io.observe(c));
 }
