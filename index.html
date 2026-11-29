@@ -57,10 +57,27 @@ h2{font:clamp(32px,9.5vw,44px)/1.03 Anton,Impact,sans-serif;text-transform:upper
 .intro p,.end p{opacity:.85;margin:0 0 10px;font-size:17px}
 .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--y);color:#111;font:800 17px Archivo,system-ui,sans-serif;margin-top:14px;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.meta .src{margin-top:0}
+.cred{min-height:32px;border:1.5px solid rgba(255,255,255,.3);border-radius:20px;background:transparent;color:#fff;font:600 13px Archivo,system-ui,sans-serif;padding:4px 12px;cursor:pointer}
+#credits{width:min(100vw,520px);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 auto;padding:0;border:0;background:#101015;color:#fff}
+#credits::backdrop{background:rgba(0,0,0,.6)}
+#credits .in{padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;height:100%}
+#credits h2{font-size:32px;margin:0 0 4px}
+#credits h3{font:22px/1.1 Anton,sans-serif;text-transform:uppercase;color:var(--y);margin:22px 0 8px}
+#credits ul{list-style:none;margin:0;padding:0}
+#credits li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;line-height:1.45}
+#credits li b{display:block;font-size:15px}
+#credits li span{display:block;opacity:.75}
+#credits a{color:var(--y)}
+#credits .note{font-size:13px;opacity:.7;margin:14px 0 0}
+#credits .hd{position:sticky;top:calc(-18px - env(safe-area-inset-top));margin-top:calc(-18px - env(safe-area-inset-top));padding:calc(18px + env(safe-area-inset-top)) 0 10px;background:#101015;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:1}
+#credits .close{flex:none;min-height:40px;border:0;border-radius:20px;background:var(--y);color:#111;font:800 14px Archivo,system-ui,sans-serif;padding:6px 16px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top" id="top"></div>
+<dialog id="credits" aria-label="Sources et crédits"><div class="in"></div></dialog>
 <main class="feed" id="feed"></main>
 <script>
 {
@@ -118,7 +135,7 @@ const feed=document.getElementById('feed');
 feed.innerHTML=items.map((it,n)=>{
  if(it.type==='intro')return `<section class="card intro" data-n="${n}"><h1>Culture Scroll</h1><p>Des vidéos courtes de sources fiables, un « à retenir » après chacune, et un petit quiz toutes les ${QUIZ_EVERY} vidéos.</p><p>Glisse vers le haut ↑</p></section>`;
  if(it.type==='end')return `<section class="card end" data-n="${n}"><h1>C’est tout pour aujourd’hui</h1><p>${B.length} vidéos vues. La suite bientôt.</p><button class="go" id="again">Revoir depuis le début</button></section>`;
- if(it.type==='vid'){const b=B[it.i];if(b.mp4)return `<section class="card tall" data-n="${n}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid v916"><video src="${b.mp4}" poster="${b.poster||''}" controls playsinline preload="none"></video></div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}</section>`;
+ if(it.type==='vid'){const b=B[it.i];if(b.mp4)return `<section class="card tall" data-n="${n}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid v916"><video src="${b.mp4}" poster="${b.poster||''}" controls playsinline preload="none"></video></div><div class="meta"><span class="src">${b.src}</span>${b.cred?`<button class="cred" data-cred="${b.cred}" data-t="${b.t}">Sources et crédits</button>`:''}</div>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}</section>`;
   return `<section class="card" data-n="${n}" data-v="${b.v}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid">${EMBED?'':`<a href="${yt(b.v)}" target="_blank" rel="noopener"><span>${PLAY}</span></a>`}</div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}<div class="hint">Glisse ↑</div></section>`}
  if(it.type==='ret'){const b=B[it.i];return `<section class="card ret" data-n="${n}"><div class="box"><div class="lab">À retenir</div><h3>${b.t}</h3><p>${b.r}</p><span class="key">${b.key}</span></div><div class="hint">Glisse ↑</div></section>`}
  return `<section class="card quiz" data-n="${n}"><div class="kick">Quiz</div><h2>Tu t’en souviens ?</h2>${it.ids.map(i=>{const [q,o]=B[i].q;return `<div class="qq" data-i="${i}"><p>${q}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${x}</button>`).join('')}</div></div>`}).join('')}</section>`;
@@ -131,7 +148,22 @@ feed.addEventListener('click',e=>{
  const o=e.target.closest('.opt');if(o){const qq=o.closest('.qq');if(qq.dataset.done)return;qq.dataset.done=1;
   const ok=B[+qq.dataset.i].q[2];qq.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===ok)b.classList.add('ok');else if(b===o)b.classList.add('ko')});return}
  if(e.target.id==='again')feed.scrollTo({top:0,behavior:'smooth'});
+ const c=e.target.closest('.cred');if(c)showCredits(c.dataset.cred,c.dataset.t);
 });
+
+/* Sources et crédits : générés automatiquement à partir du registre des sources (dépôt des vidéos, dossier credits/) */
+const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const lien=(u,l)=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l);
+async function showCredits(url,titre){
+ const dlg=document.getElementById('credits'),box=dlg.querySelector('.in');
+ box.innerHTML=`<div class="hd"><h2>Sources et crédits</h2><button class="close">Fermer</button></div><p>${esc(titre)}</p><p class="note">Chargement…</p>`;
+ dlg.showModal();
+ try{
+  const d=await (await fetch(url,{cache:'no-cache'})).json();
+  box.innerHTML=`<div class="hd"><h2>Sources et crédits</h2><button class="close">Fermer</button></div><p>${esc(titre)}</p>`+d.sections.map(s=>`<h3>${esc(s.titre)}</h3><ul>${s.elements.map(x=>`<li><b>${esc(x.titre)}</b><span>${esc(x.auteur)}${x.dates_auteur?` (${esc(x.dates_auteur)})`:''}${x.date?` · ${esc(x.date)}`:''}</span>${x.institution?`<span>${esc(x.institution)}</span>`:''}<span>${x.source?lien(x.source,'Source'):''}${x.source&&x.licence?' · ':''}${x.licence?lien(x.licence_url,x.licence):''}</span>${x.modification?`<span>${esc(x.modification)}</span>`:''}</li>`).join('')}</ul>`).join('')+`<p class="note">${esc(d.note)} ${lien(d.registre,'Registre complet des sources')}.</p>`;
+ }catch(err){box.querySelector('.note').textContent='Impossible de charger les crédits pour le moment.'}
+}
+document.getElementById('credits').addEventListener('click',e=>{if(e.target.closest('.close')||e.target.id==='credits')e.currentTarget.close()});
 
 /* N'insère le lecteur YouTube que sur l'écran visible, et le retire en le quittant (la vidéo s'arrête). */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
