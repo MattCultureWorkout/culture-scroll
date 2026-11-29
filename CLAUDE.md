@@ -9,3 +9,6 @@ Tout en français avec l'utilisateur. Règles de production et de droits : dép�
 - Vidéo YouTube de tiers : seulement si elle figure au statut VÉRIFIÉ dans `sources_tierces.json`
   (chaîne du titulaire des droits ou chaîne officielle autorisée, intégration permise).
 - Le déploiement (`.github/workflows/pages.yml` → `outils/verifier_appli.py`) refuse sinon. Rien sur `main` sans validation de l'utilisateur.
+
+Portabilité : l'appli est statique ; pour changer d'hébergeur (commercialisation : GitHub Pages n'est pas prévu pour un
+service commercial), voir `outils/changer_hebergement.py`. Ne rien introduire qui dépende spécifiquement de GitHub Pages.
