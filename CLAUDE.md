@@ -3,12 +3,12 @@
 ## Reprise de session (mémoire du projet)
 
 Avant toute action, lire `SUIVI.md`, `PROJET.md` et `DROITS.md` (dépôt privé `culture-scroll-bibliotheque`, cloné à
-côté de ce dépôt), puis les Guidelines V1.4 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.4.md`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
+côté de ce dépôt), puis les Guidelines V1.5 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.5.md`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
 Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
 confidentielle ni aucun secret.
 
 Appli Culture Scroll (une page `index.html`, liste `B` des cartes), servie par GitHub Pages.
-Tout en français avec l'utilisateur. Règles de production et de droits : Guidelines V1.4 (dépôt privé, `culture-scroll-bibliotheque/guidelines/Guidelines_V1.4.md`),
+Tout en français avec l'utilisateur. Règles de production et de droits : Guidelines V1.5 (dépôt privé, `culture-scroll-bibliotheque/guidelines/Guidelines_V1.5.md`),
 `DROITS.md` (même dépôt) et `atelier/ATELIER.md` (dépôt `MattCultureWorkout/culture-scroll-videos-1`).
 
 - Vidéo Culture Workout : seulement si son rapport de droits est VALIDÉ (dépôt des vidéos, `rapports/<slug>.json`),
