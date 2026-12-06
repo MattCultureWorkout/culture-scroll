@@ -7,7 +7,7 @@
   (rapports/<slug>.json) avec un lien « cred » vers ses crédits, ou figurer, fichier exact, dans
   rapports/ANTERIEURES.json (vidéos antérieures au contrôle, en attente de correction).
 - Chaque vidéo YouTube de tiers doit figurer dans sources_tierces.json au statut VÉRIFIÉ
-  (ou « EN LIGNE AVANT CONTRÔLE » pour les vidéos déjà présentes le 29/11/2026).
+  (le statut « EN LIGNE AVANT CONTRÔLE » n'est plus admis depuis le 06/12/2026 : vidéos provisoires retirées).
 Si une condition échoue, rien n'est déployé. Sinon le site est copié dans le dossier de sortie.
 """
 import hashlib, json, os, re, shutil, sys, urllib.request
@@ -61,7 +61,7 @@ def main(out):
     statut = {v['id']: v['statut'] for v in reg['videos']}
     for vid in re.findall(r"v:'([\w-]{11})'", s) + re.findall(r"\['([\w-]{11})','", s):
         st = statut.get(vid)
-        if st in ('VÉRIFIÉ', 'EN LIGNE AVANT CONTRÔLE'):
+        if st == 'VÉRIFIÉ':
             ok.append(f'YouTube {vid} : {st}')
         else:
             erreurs.append(f'YouTube {vid} : {st or "absente de sources_tierces.json"} (titulaire des droits non vérifié)')
