@@ -3,162 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0d10">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Culture Scroll">
 <title>Culture Scroll</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un fil d'ado, direct et sans chichi, chaque source nommée
-   IDEA: le fil TikTok : une vidéo par écran, un « à retenir » après chaque vidéo, un quiz toutes les 3 vidéos
-   PICTURE: la vidéo au centre de l'écran, sur un aplat de couleur propre à chaque sujet
-   COLOUR and TYPE: aplats profonds par sujet, jaune vif pour l'action, titres Anton, texte Archivo
-   LAYOUT: écrans plein format qui s'aimantent, rien d'autre que le contenu */
-:root{color-scheme:dark;--y:#ffe14d}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
-.feed{height:100dvh;width:min(100vw,520px);margin:0 auto;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#0d0d10}
-.feed::-webkit-scrollbar{display:none}
-.card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--c,#101015);display:flex;flex-direction:column;justify-content:center;padding:calc(54px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100vw,520px);z-index:4;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:4px;background:linear-gradient(rgba(0,0,0,.5),transparent);pointer-events:none}
-.top i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
-.top i.on{background:#fff}
-.kick{font-size:13px;font-weight:800;opacity:.75}
-h2{font:clamp(32px,9.5vw,44px)/1.03 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 14px;text-wrap:balance}
-.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.vid.v916{aspect-ratio:9/16;width:auto;height:min(calc(100dvh - 250px),calc((100vw - 36px)*16/9));max-width:100%;margin:0 auto}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.card.tall h2{font-size:clamp(26px,7.5vw,34px);margin:4px 0 10px}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid a{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:800;background:rgba(0,0,0,.35)}
-.vid a span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.6)}
-.vid svg{width:30px;height:30px;fill:#fff;margin-left:4px}
-.src{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;font-size:13px;font-weight:600;background:rgba(0,0,0,.3);padding:6px 11px;border-radius:20px;margin-top:14px}
-.src:before{content:"";width:7px;height:7px;border-radius:50%;background:#5be37d}
-.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.more a{flex:1 1 150px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font:700 13px Archivo,system-ui,sans-serif;padding:6px 10px}
-.hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;opacity:.5}
-.ret{background:#15151b}
-.ret .box{border-left:4px solid var(--y);padding:4px 0 4px 16px}
-.ret .lab{font:22px/1 Anton,sans-serif;color:var(--y);text-transform:uppercase;letter-spacing:.02em}
-.ret h3{font:28px/1.1 Anton,sans-serif;text-transform:uppercase;margin:8px 0 12px}
-.ret p{font-size:18px;line-height:1.5;margin:0}
-.ret .key{display:inline-block;margin-top:16px;font:30px/1 Anton,sans-serif;background:var(--y);color:#111;padding:6px 12px;border-radius:8px}
-.quiz{background:#1b1430;justify-content:flex-start;overflow-y:auto}
-.quiz h2{margin-top:10px}
-.qq{margin:0 0 18px}
-.qq p{font-weight:700;margin:0 0 8px}
-.opts{display:grid;gap:8px}
-.opt{min-height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:600 15px Archivo,system-ui,sans-serif;text-align:left;padding:10px 14px;cursor:pointer}
-.opt.ok{border-color:#5be37d;background:rgba(91,227,125,.2)}
-.opt.ko{border-color:#ff5d6c;background:rgba(255,93,108,.16)}
-.opt:disabled{cursor:default}
-.intro,.end{background:#101015}
-.intro h1,.end h1{font:clamp(46px,14vw,70px)/.95 Anton,sans-serif;text-transform:uppercase;margin:0 0 16px}
-.intro p,.end p{opacity:.85;margin:0 0 10px;font-size:17px}
-.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--y);color:#111;font:800 17px Archivo,system-ui,sans-serif;margin-top:14px;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
-.meta .src{margin-top:0}
-.cred{min-height:32px;border:1.5px solid rgba(255,255,255,.3);border-radius:20px;background:transparent;color:#fff;font:600 13px Archivo,system-ui,sans-serif;padding:4px 12px;cursor:pointer}
-#credits{width:min(100vw,520px);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 auto;padding:0;border:0;background:#101015;color:#fff}
-#credits::backdrop{background:rgba(0,0,0,.6)}
-#credits .in{padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;height:100%}
-#credits h2{font-size:32px;margin:0 0 4px}
-#credits h3{font:22px/1.1 Anton,sans-serif;text-transform:uppercase;color:var(--y);margin:22px 0 8px}
+/* Charte : DIRECTION_ARTISTIQUE.md (dépôt privé), validée le 07/12/2026.
+   Police unique Outfit ; palette corail #EF4A45, safran #F2B61D, bleu canard #0E6A73, noir #111111, gris #6E6E6E,
+   filet #E2E2E2, terre #E9E6E1, fond des documents #F1EFEB ; quart d'anneau (épaisseur 0,40 R) toujours articulé
+   avec un texte, tracé une seule fois. Images documentaires en grand, aucune texture, aucun dégradé décoratif. */
+:root{--corail:#EF4A45;--safran:#F2B61D;--canard:#0E6A73;--noir:#111111;--gris:#6E6E6E;--filet:#E2E2E2;--terre:#E9E6E1;--doc:#F1EFEB;
+ --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--pad:20px;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--noir);font:400 16px/1.45 Outfit,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.app{width:min(100vw,560px);margin:0 auto;min-height:100dvh;padding-bottom:calc(28px + var(--sb))}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--safran);outline-offset:2px}
+
+/* barre du haut */
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+ padding:calc(10px + var(--st)) var(--pad) 10px;display:flex;align-items:center;gap:10px;min-height:calc(56px + var(--st));border-bottom:1px solid transparent}
+.bar.sep{border-bottom-color:var(--filet)}
+.marque{font-weight:650;font-size:19px;letter-spacing:-.01em}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;margin-left:-10px;padding:0 10px;border:0;background:none;font-weight:500;font-size:16px;cursor:pointer}
+.back svg{width:22px;height:22px}
+.bar .titre{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.bar .act{margin-left:auto;display:flex;gap:4px}
+.ico{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:22px;cursor:pointer}
+.ico svg{width:22px;height:22px}
+
+/* quart d'anneau : tracé une fois (balayage horaire), puis fixe */
+.ring{display:inline-block;vertical-align:baseline;flex:none}
+.ring path{stroke:var(--corail);fill:none;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:trace .65s cubic-bezier(.215,.61,.355,1) .15s forwards}
+.ring.saf path{stroke:var(--safran)}
+@keyframes trace{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ring path{animation:none;stroke-dashoffset:0}}
+
+h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
+.h-page{font-size:40px;line-height:1.02;display:flex;align-items:flex-end;gap:10px;padding:6px var(--pad) 0}
+.h-sec{font-size:24px;line-height:1.1;display:flex;align-items:flex-end;gap:8px;margin:34px var(--pad) 14px}
+.sous{color:var(--gris);font-size:16px;margin:8px var(--pad) 0}
+.gris{color:var(--gris)}
+
+/* accueil : film à la une */
+.une{margin:8px var(--pad) 0;display:grid;grid-template-columns:46% 1fr;gap:16px;align-items:end}
+.affiche{position:relative;aspect-ratio:9/16;background:var(--doc);overflow:hidden;border-radius:4px}
+.affiche img{width:100%;height:100%;object-fit:cover}
+.une .lab{font-size:14px;font-weight:600;color:var(--corail);text-transform:none;margin-bottom:6px}
+.une h2{font-size:28px;line-height:1.05}
+.une .info{font-size:15px;color:var(--gris);margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--noir);color:#fff;font-weight:600;font-size:17px;cursor:pointer;width:100%}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.ligne{background:#fff;color:var(--noir);box-shadow:inset 0 0 0 1.5px var(--noir)}
+.btn.corail{background:var(--corail)}
+.une .btn{margin-top:16px}
+
+/* deux entrées */
+.entrees{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px var(--pad) 0}
+.entree{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;padding:16px;border-radius:6px;color:#fff;overflow:hidden;cursor:pointer;border:0;text-align:left}
+.entree.ex{background:var(--noir)}
+.entree.sp{background:var(--corail)}
+.entree b{font-weight:640;font-size:23px;line-height:1.05;letter-spacing:-.01em}
+.entree span{font-size:14px;opacity:.9;line-height:1.3}
+.entree svg.pict{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8}
+
+/* rangée horizontale de thèmes (accueil) */
+.rang{display:flex;gap:12px;overflow-x:auto;padding:0 var(--pad) 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rang::-webkit-scrollbar{display:none}
+.rang .tuile{flex:0 0 42%;scroll-snap-align:start}
+
+/* tuiles de thème */
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:0 var(--pad)}
+.tuile{display:block;cursor:pointer}
+.tuile .img{aspect-ratio:1/1;overflow:hidden;background:var(--doc);border-radius:4px}
+.tuile .img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.tuile .nom{display:block;margin-top:8px;font-weight:620;font-size:18px;line-height:1.15}
+.tuile .nb{display:block;font-size:14px;color:var(--gris)}
+.tuile.large{grid-column:1/-1}
+.tuile.large .img{aspect-ratio:16/10}
+
+/* recherche */
+.cherche{position:relative;margin:14px var(--pad) 0}
+.cherche input{width:100%;height:50px;border-radius:25px;border:0;background:var(--doc);padding:0 46px 0 46px;font-size:17px;-webkit-appearance:none;appearance:none}
+.cherche input::placeholder{color:var(--gris)}
+.cherche input::-webkit-search-cancel-button,.cherche input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.cherche input:focus-visible{outline:2px solid var(--noir);outline-offset:0}
+.cherche svg{position:absolute;left:16px;top:15px;width:20px;height:20px;stroke:var(--gris);fill:none;stroke-width:2}
+.cherche .eff{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;border-radius:22px;font-size:22px;color:var(--gris);cursor:pointer;display:none}
+.cherche.plein .eff{display:block}
+
+/* listes de films */
+.films{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:0 var(--pad)}
+.film{display:block;cursor:pointer}
+.film .t{display:block;font-weight:600;font-size:16px;line-height:1.2;margin-top:8px}
+.film .m{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--gris);margin-top:2px}
+.vu{display:inline-flex;align-items:center;gap:3px;color:var(--canard);font-weight:600}
+.vu svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.6}
+.affiche .vuband{position:absolute;left:0;top:0;background:var(--noir);color:#fff;font-size:13px;font-weight:600;padding:4px 9px}
+.lignes{padding:0 var(--pad)}
+.ligne-film{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--filet);cursor:pointer}
+.ligne-film:first-child{border-top:0}
+.ligne-film .affiche{border-radius:3px}
+.ligne-film .t{font-weight:600;font-size:17px;line-height:1.2}
+.ligne-film .m{font-size:14px;color:var(--gris);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 8px}
+.ligne-film mark{background:none;color:var(--noir);box-shadow:inset 0 -6px 0 rgba(242,182,29,.55)}
+.vide{margin:24px var(--pad);color:var(--gris);font-size:16px}
+
+/* thème */
+.puces{display:flex;gap:8px;overflow-x:auto;padding:16px var(--pad) 2px;scrollbar-width:none}
+.puces::-webkit-scrollbar{display:none}
+.puce{flex:none;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:20px;background:var(--doc);font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap}
+.puce.on{background:var(--noir);color:#fff}
+.theme-tete{margin:4px var(--pad) 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px}
+.theme-actions{margin:18px var(--pad) 26px}
+
+/* surprends-moi */
+.tirage{padding:4px var(--pad) 0;display:flex;flex-direction:column;align-items:stretch}
+.tirage .portee{font-size:15px;color:var(--gris);margin:0 0 12px}
+.tirage .affiche{width:min(100%,calc((100dvh - var(--st) - var(--sb) - 330px) * 9 / 16));min-width:180px;margin:0 auto;border-radius:6px}
+.tirage h2{font-size:28px;line-height:1.08;margin-top:16px;text-align:center}
+.tirage .info{text-align:center;color:var(--gris);margin-top:4px;font-size:16px}
+.tirage .boutons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tirage .reste{text-align:center;color:var(--gris);font-size:14px;margin-top:14px}
+.fin{padding:24px var(--pad)}
+.fin h2{font-size:30px;line-height:1.08;display:flex;align-items:flex-end;gap:8px}
+.fin p{font-size:18px;color:#333;margin:14px 0 22px}
+.fin .btn+.btn{margin-top:12px}
+.carte-in{animation:entre .35s cubic-bezier(.215,.61,.355,1)}
+@keyframes entre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.carte-in{animation:none}}
+
+/* fiche du film */
+.lecteur{position:relative;background:#000;aspect-ratio:9/16;width:100%;max-height:calc(100dvh - 140px - var(--st));margin:0 auto}
+.lecteur video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.fiche-tete{padding:18px var(--pad) 0}
+.fiche-tete .k{font-size:15px;color:var(--gris)}
+.fiche-tete h1{font-size:32px;line-height:1.05;margin-top:4px}
+.fiche-tete .m{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--gris);font-size:15px;margin-top:8px}
+.retenir{margin:26px var(--pad) 0;padding-top:22px;border-top:1px solid var(--filet)}
+.retenir h2{font-size:26px;display:flex;align-items:flex-end;gap:8px}
+.retenir p{font-size:18px;line-height:1.55;margin:14px 0 0}
+.cle{display:inline-flex;align-items:flex-start;gap:6px;margin-top:18px;font-weight:640;font-size:30px;line-height:1}
+.cle .ring{transform:translateY(-6px)}
+.quiz{margin:26px var(--pad) 0;padding-top:22px;border-top:1px solid var(--filet)}
+.quiz h2{font-size:26px}
+.quiz .q{font-size:18px;font-weight:500;margin:12px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;border-radius:12px;border:1.5px solid var(--filet);background:#fff;text-align:left;padding:12px 16px;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt.ok{border-color:var(--canard);background:rgba(14,106,115,.08)}
+.opt.ko{border-color:var(--corail);background:rgba(239,74,69,.07)}
+.opt:disabled{cursor:default;color:var(--noir)}
+.quiz .res{margin-top:12px;font-weight:600}
+.credits-l{margin:26px var(--pad) 0;padding-top:16px;border-top:1px solid var(--filet);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lien{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--doc);font-weight:550;font-size:15px;border:0;cursor:pointer}
+.src{font-size:14px;color:var(--gris)}
+.suite{margin-top:8px}
+.vu-ok{display:flex;align-items:center;gap:8px;margin:16px var(--pad) 0;padding:12px 14px;background:rgba(14,106,115,.08);border-radius:10px;color:var(--canard);font-weight:600;font-size:15px}
+.vu-ok svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6}
+
+/* sources et crédits */
+#credits{width:min(100vw,560px);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#fff;color:var(--noir)}
+#credits::backdrop{background:rgba(17,17,17,.5)}
+#credits .in{padding:0 var(--pad) calc(24px + var(--sb));overflow-y:auto;height:100%}
+#credits .hd{position:sticky;top:0;background:#fff;padding:calc(14px + var(--st)) 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--filet);z-index:1}
+#credits .hd h2{font-size:22px}
+#credits h3{font-size:18px;margin:22px 0 6px}
 #credits ul{list-style:none;margin:0;padding:0}
-#credits li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;line-height:1.45}
-#credits li b{display:block;font-size:15px}
-#credits li span{display:block;opacity:.75}
-#credits a{color:var(--y)}
-#credits .note{font-size:13px;opacity:.7;margin:14px 0 0}
-#credits .hd{position:sticky;top:calc(-18px - env(safe-area-inset-top));margin-top:calc(-18px - env(safe-area-inset-top));padding:calc(18px + env(safe-area-inset-top)) 0 10px;background:#101015;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:1}
-#credits .close{flex:none;min-height:40px;border:0;border-radius:20px;background:var(--y);color:#111;font:800 14px Archivo,system-ui,sans-serif;padding:6px 16px;cursor:pointer}
+#credits li{padding:10px 0;border-top:1px solid var(--filet);font-size:14px;line-height:1.45}
+#credits li b{display:block;font-size:15px;font-weight:600}
+#credits li span{display:block;color:#444}
+#credits a{color:var(--canard);text-decoration:underline}
+#credits .note{font-size:13px;color:var(--gris);margin:16px 0 0}
+#credits .close{flex:none;min-height:44px;border:0;border-radius:22px;background:var(--noir);color:#fff;font-weight:600;padding:0 18px;cursor:pointer}
+.toast{position:fixed;left:50%;top:calc(64px + var(--st));transform:translateX(-50%);background:var(--noir);color:#fff;padding:12px 18px;border-radius:24px;font-size:15px;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+.pied{margin:40px var(--pad) 0;font-size:13px;color:var(--gris)}
+.pied button{background:none;border:0;padding:0;color:var(--gris);text-decoration:underline;cursor:pointer;font-size:13px}
 </style>
 </head>
 <body>
-<div class="top" id="top"></div>
+<div class="app" id="app"></div>
 <dialog id="credits" aria-label="Sources et crédits"><div class="in"></div></dialog>
-<main class="feed" id="feed"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
-/* Le « book » : modifier cette liste suffit pour changer le contenu. */
+/* ======================================================================================================== RÉGLAGES
+   NOM_APPLI : nom de travail, affiché dans la barre et l'onglet ; le changer ici suffit (et dans <title> et
+   apple-mobile-web-app-title ci-dessus, pour l'écran d'accueil du téléphone). Les états enregistrés sur le téléphone
+   n'en dépendent pas (clé ETAT_CLE). */
+const NOM_APPLI='Culture Scroll';
+const ETAT_CLE='etat-appli-v1';
+const UNE='guerre-froide';
+const NOUVEAUTES=6;              // nombre de films récents sur l'accueil (les derniers de B)           // film à la une (slug) ; s'il n'est pas publié, le plus récent de B
+
+/* Thèmes de l'appli et rattachement des 9 domaines du corpus de référence (199 sujets) :
+   1 Antiquité et Moyen Âge → histoire/antiquite ou histoire/moyen-age · 2 Histoire de France → histoire/france ·
+   3 Bouleversements de l'histoire mondiale → histoire/monde · 4 Géopolitique et monde contemporain → politique/geopolitique ·
+   5 Politique, institutions et grands concepts → politique/institutions · 6 Économie → economie · 7 Sciences → sciences ·
+   8 Philosophie → philosophie · 9 Arts, littérature et références culturelles → arts.
+   Seuls les thèmes et sous-thèmes qui ont au moins un film publié sont affichés. */
+const THEMES=[
+ {id:'histoire',nom:'Histoire',img:'napoleon-da',subs:[{id:'antiquite',nom:'Antiquité'},{id:'moyen-age',nom:'Moyen Âge'},{id:'france',nom:'Histoire de France'},{id:'monde',nom:'Histoire du monde'}]},
+ {id:'sciences',nom:'Sciences',subs:[]},
+ {id:'arts',nom:'Arts et littérature',subs:[]},
+ {id:'economie',nom:'Économie',subs:[]},
+ {id:'philosophie',nom:'Philosophie',subs:[]},
+ {id:'politique',nom:'Politique et société',subs:[{id:'geopolitique',nom:'Géopolitique'},{id:'institutions',nom:'Institutions et grands concepts'}]}
+];
+
+/* Le « book » : une ligne par film (contrôlée au déploiement par outils/verifier_appli.py : vidéo VALIDÉE et cred).
+   cg : numéro du corpus ; th : thème/sous-thème (plusieurs séparés par une espace, le premier est le principal) ;
+   d : durée en secondes ; kw : personnages et mots-clés pour la recherche ; q : question de quiz [question, choix, bonne réponse]. */
 const B=[
- {t:'Jules César',k:'Histoire · Antiquité',c:'#6b1f24',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/jules-cesar.json',src:'Culture Workout',key:'44 av. J.-C.',
+ {t:'Jules César',k:'Histoire · Antiquité',cg:'CG-004',th:'histoire/antiquite',d:207,c:'#6b1f24',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/jules-cesar.json',src:'Culture Workout',key:'44 av. J.-C.',
+  kw:'Rome, République romaine, Gaule, Vercingétorix, Alésia, guerre civile, dictateur, Octave, Auguste, Empire romain',
   r:'Général et homme politique romain du Ier siècle av. J.-C., Jules César conquiert la Gaule (58-52 av. J.-C.) et bat Vercingétorix à Alésia. Il s’empare du pouvoir à Rome à la suite d’une guerre civile. Nommé dictateur à vie, il est assassiné en 44 av. J.-C. Il n’a jamais été empereur, mais il ouvre la voie à l’Empire : son héritier Octave devient Auguste en 27 av. J.-C.'},
- {t:'La Révolution française',k:'Histoire · XVIIIe siècle',c:'#2b3a6b',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/revolution.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/revolution.jpg',src:'Culture Workout',key:'1789 – 1799',
+ {t:'La Révolution française',k:'Histoire · XVIIIe siècle',cg:'CG-020',th:'histoire/france',d:324,c:'#2b3a6b',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/revolution.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/revolution.jpg',src:'Culture Workout',key:'1789 – 1799',
+  kw:'1789, Bastille, 14 juillet, Lumières, monarchie absolue, Louis XVI, privilèges, Déclaration des droits de l’homme, République, Terreur, Bonaparte',
   r:'En 1789, la crise financière et les idées des Lumières ébranlent la monarchie absolue. Viennent la prise de la Bastille le 14 juillet, l’abolition des privilèges et la Déclaration des droits de l’homme. La République est proclamée en 1792, Louis XVI guillotiné en 1793, puis vient la Terreur. Le coup d’État de Bonaparte, en 1799, clôt la Révolution.',
   q:['Que se passe-t-il le 14 juillet 1789 ?',['L’exécution de Louis XVI','La prise de la Bastille','La proclamation de la République'],1]},
- {t:'Napoléon Bonaparte',k:'Histoire · XIXe siècle',c:'#1b2a6b',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/napoleon-da.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/napoleon-da.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/napoleon-da.json',src:'Culture Workout',key:'1769 – 1821',
+ {t:'Napoléon Bonaparte',k:'Histoire · XIXe siècle',cg:'CG-026',th:'histoire/france',d:190,c:'#1b2a6b',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/napoleon-da.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/napoleon-da.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/napoleon-da.json',src:'Culture Workout',key:'1769 – 1821',
+  kw:'Napoléon Ier, Bonaparte, Corse, coup d’État, empereur, Empire, Code civil, lycées, préfets, Waterloo, Sainte-Hélène',
   r:'Né en Corse en 1769, Napoléon prend le pouvoir après la Révolution (coup d’État de 1799) et devient empereur en 1804. Il domine l’Europe, crée le Code civil, les lycées et les préfets. Battu à Waterloo en 1815, il meurt en exil à Sainte-Hélène en 1821.',
   q:['En quelle année Napoléon est-il définitivement battu à Waterloo ?',['1804','1812','1815'],2]},
- {t:'Victor Hugo',k:'Littérature · XIXe siècle',c:'#1f4a52',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/victor-hugo.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/victor-hugo.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/victor-hugo.json',src:'Culture Workout',key:'1802 – 1885',
+ {t:'Victor Hugo',k:'Littérature · XIXe siècle',cg:'CG-175',th:'arts',d:211,c:'#1f4a52',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/victor-hugo.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/victor-hugo.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/victor-hugo.json',src:'Culture Workout',key:'1802 – 1885',
+  kw:'romantisme, Hernani, Notre-Dame de Paris, Les Contemplations, Les Misérables, peine de mort, misère, Louis-Napoléon Bonaparte, exil, Jersey, Guernesey, Panthéon, écrivain, poète',
   r:'Né à Besançon en 1802, Victor Hugo devient le chef de file du romantisme (Hernani, 1830). Auteur de Notre-Dame de Paris, des Contemplations et des Misérables, il combat la misère et la peine de mort. Opposé au coup d’État de Louis-Napoléon Bonaparte (1851), il passe 19 ans en exil, surtout à Jersey et à Guernesey. À sa mort, en 1885, il reçoit des funérailles nationales et entre au Panthéon.',
   q:['Combien d’années Victor Hugo a-t-il passées en exil ?',['5 ans','19 ans','30 ans'],1]},
- {t:'La guerre froide',k:'Histoire · XXe siècle',c:'#2f3b45',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/guerre-froide.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/guerre-froide.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/guerre-froide.json',src:'Culture Workout',key:'1947 – 1991',
+ {t:'La guerre froide',k:'Histoire · XXe siècle',cg:'CG-068',th:'politique/geopolitique histoire/monde',d:189,c:'#2f3b45',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/guerre-froide.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/guerre-froide.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/guerre-froide.json',src:'Culture Workout',key:'1947 – 1991',
+  kw:'États-Unis, URSS, Union soviétique, communisme, capitalisme, nucléaire, équilibre de la terreur, mur de Berlin, Berlin, crise de Cuba, missiles, Corée, Vietnam, Afghanistan, conquête spatiale',
   r:'De 1947 à 1991, les États-Unis, capitalistes et démocratiques, et l’Union soviétique, communiste, s’opposent sans jamais s’affronter directement : la menace nucléaire les dissuade, c’est l’équilibre de la terreur. L’Europe est coupée en deux et, en 1961, un mur est construit à Berlin. En 1962, la crise des missiles de Cuba fait craindre une guerre nucléaire. La rivalité se joue aussi en Corée, au Vietnam, en Afghanistan et dans la conquête spatiale. Le mur de Berlin tombe en 1989 et l’URSS disparaît en 1991.',
   q:['En quelle année le mur de Berlin tombe-t-il ?',['1961','1989','1991'],1]},
- {t:'Giuseppe Garibaldi',k:'Histoire · XIXe siècle',c:'#7a2a1e',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/garibaldi.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/garibaldi.jpg',src:'Culture Workout',key:'1807 – 1882',
+ {t:'Giuseppe Garibaldi',k:'Histoire · XIXe siècle',cg:'CG-046',th:'histoire/monde',d:186,c:'#7a2a1e',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/garibaldi.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/garibaldi.jpg',src:'Culture Workout',key:'1807 – 1882',
+  kw:'Italie, unification italienne, Risorgimento, Nice, expédition des Mille, Sicile, Naples, royaume d’Italie, Caprera',
   r:'Né à Nice en 1807, Garibaldi est l’un des héros du Risorgimento, le mouvement d’unification de l’Italie. En 1860, avec l’expédition des Mille, il conquiert la Sicile et Naples. Le royaume d’Italie est proclamé en 1861. Il meurt à Caprera en 1882.',
   q:['Comment appelle-t-on l’expédition de Garibaldi en Sicile en 1860 ?',['L’expédition des Mille','La marche sur Rome','Les Cent-Jours'],0]},
- {t:'L’inflation',k:'Économie',c:'#6b2a57',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/inflation.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/inflation.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/inflation.json',src:'Culture Workout',key:'Objectif : 2 %',
+ {t:'L’inflation',k:'Économie',cg:'CG-113',th:'economie',d:164,c:'#6b2a57',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/inflation.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/inflation.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/inflation.json',src:'Culture Workout',key:'Objectif : 2 %',
+  kw:'prix, hausse des prix, pouvoir d’achat, Insee, coûts de production, offre et demande, Banque centrale européenne, BCE, taux d’intérêt',
   r:'L’inflation est une hausse générale et durable des prix : avec le même argent, on achète moins. En France, l’Insee la mesure. Elle peut venir de coûts de production plus élevés ou d’une demande supérieure à l’offre. Pour la freiner, la Banque centrale européenne peut relever ses taux d’intérêt : son objectif est une inflation autour de 2 % à moyen terme.'}
 ];
-const QUIZ_EVERY=3;
-const EMBED=!/claude|anthropic/.test(location.hostname);
-const yt=id=>'https://www.youtube.com/watch?v='+id;
-const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
 
-/* Construction du fil : vidéo, à retenir, et un quiz toutes les QUIZ_EVERY vidéos */
-const items=[{type:'intro'}];
-B.forEach((b,i)=>{items.push({type:'vid',i},{type:'ret',i});
- if((i+1)%QUIZ_EVERY===0||i===B.length-1){const from=Math.floor(i/QUIZ_EVERY)*QUIZ_EVERY;
-  const ids=B.slice(from,i+1).map((_,j)=>from+j).filter(k=>B[k].q);   // une vidéo sans question (q) n'entre pas dans le quiz
-  if(ids.length)items.push({type:'quiz',ids})}});
-items.push({type:'end'});
+/* ======================================================================================================== DONNÉES */
+const slug=b=>b.mp4.split('/').pop().replace(/\.mp4$/,'');
+B.forEach((b,i)=>{b.id=slug(b);b.n=i;b.ths=(b.th||'').split(/\s+/).filter(Boolean)});
+const PAR_ID=Object.fromEntries(B.map(b=>[b.id,b]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`]/g,"'").toLowerCase();
+const dans=(b,th,sub)=>b.ths.some(x=>{const [a,c]=x.split('/');return a===th&&(!sub||c===sub)});
+const filmsDe=(th,sub)=>B.filter(b=>dans(b,th,sub));
+const themesPublies=()=>THEMES.map(T=>({...T,films:filmsDe(T.id),subs:(T.subs||[]).map(({id,nom})=>({id,nom,films:filmsDe(T.id,id)})).filter(s=>s.films.length)})).filter(T=>T.films.length);
+const themeDe=id=>themesPublies().find(T=>T.id===id);
+const duree=s=>{s=Math.round(s||0);const m=Math.floor(s/60),r=s%60;return m?`${m} min${r?' '+String(r).padStart(2,'0'):''}`:`${r} s`};
+const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const pluriel=(n,s,p)=>`${n} ${n>1?(p||s+'s'):s}`;
 
-const feed=document.getElementById('feed');
-feed.innerHTML=items.map((it,n)=>{
- if(it.type==='intro')return `<section class="card intro" data-n="${n}"><h1>Culture Scroll</h1><p>Des vidéos courtes de sources fiables, un « à retenir » après chacune, et un petit quiz toutes les ${QUIZ_EVERY} vidéos.</p><p>Glisse vers le haut ↑</p></section>`;
- if(it.type==='end')return `<section class="card end" data-n="${n}"><h1>C’est tout pour aujourd’hui</h1><p>${B.length} vidéos vues. La suite bientôt.</p><button class="go" id="again">Revoir depuis le début</button></section>`;
- if(it.type==='vid'){const b=B[it.i];if(b.mp4)return `<section class="card tall" data-n="${n}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid v916"><video src="${b.mp4}" poster="${b.poster||''}" controls playsinline preload="none"></video></div><div class="meta"><span class="src">${b.src}</span>${b.cred?`<button class="cred" data-cred="${b.cred}" data-t="${b.t}">Sources et crédits</button>`:''}</div>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}</section>`;
-  return `<section class="card" data-n="${n}" data-v="${b.v}" style="--c:${b.c}"><div class="kick">${b.k}</div><h2>${b.t}</h2><div class="vid">${EMBED?'':`<a href="${yt(b.v)}" target="_blank" rel="noopener"><span>${PLAY}</span></a>`}</div><span class="src">${b.src}</span>${b.more?`<div class="more">${b.more.map(([id,l])=>`<a href="${yt(id)}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}<div class="hint">Glisse ↑</div></section>`}
- if(it.type==='ret'){const b=B[it.i];return `<section class="card ret" data-n="${n}"><div class="box"><div class="lab">À retenir</div><h3>${b.t}</h3><p>${b.r}</p><span class="key">${b.key}</span></div><div class="hint">Glisse ↑</div></section>`}
- return `<section class="card quiz" data-n="${n}"><div class="kick">Quiz</div><h2>Tu t’en souviens ?</h2>${it.ids.map(i=>{const [q,o]=B[i].q;return `<div class="qq" data-i="${i}"><p>${q}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${x}</button>`).join('')}</div></div>`}).join('')}</section>`;
-}).join('');
+/* ======================================================================================================== ÉTAT (téléphone)
+   vu : films regardés jusqu'au bout · passe : films passés au tirage (sortis du paquet) · ordre : le paquet mélangé,
+   commun au tirage global et aux tirages par thème · quiz : réponses données. Un film publié après coup est glissé à
+   une place au hasard dans le paquet, sans rien remettre à zéro. */
+let E;
+function charger(){
+ try{E=JSON.parse(localStorage.getItem(ETAT_CLE))||{}}catch(e){E={}}
+ E.vu=E.vu||{};E.passe=E.passe||{};E.quiz=E.quiz||{};E.ordre=Array.isArray(E.ordre)?E.ordre:[];
+ const connus=new Set(E.ordre);
+ if(!E.ordre.length){E.ordre=melanger(B.map(b=>b.id))}
+ else B.forEach(b=>{if(!connus.has(b.id))E.ordre.splice(Math.floor(Math.random()*(E.ordre.length+1)),0,b.id)});
+ sauver();
+}
+function sauver(){try{localStorage.setItem(ETAT_CLE,JSON.stringify(E))}catch(e){}}
+function melanger(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const portee=(th)=>B.filter(b=>!th||dans(b,th));
+const restants=th=>{const ok=new Set(portee(th).map(b=>b.id));return E.ordre.filter(id=>ok.has(id)&&PAR_ID[id]&&!E.vu[id]&&!E.passe[id])};
+function marquerVu(id){if(!E.vu[id]){E.vu[id]=Date.now();delete E.passe[id];sauver()}}
+function passer(id){E.passe[id]=Date.now();sauver()}
+function sousLePaquet(id){const i=E.ordre.indexOf(id);if(i>=0){E.ordre.splice(i,1);E.ordre.push(id);sauver()}}
+function revoirPasses(th){
+ const ids=portee(th).map(b=>b.id).filter(id=>E.passe[id]&&!E.vu[id]);
+ ids.forEach(id=>{delete E.passe[id];E.ordre.splice(E.ordre.indexOf(id),1)});
+ melanger(ids).forEach(id=>E.ordre.splice(Math.floor(Math.random()*(E.ordre.length+1)),0,id));
+ sauver();return ids.length;
+}
 
-document.getElementById('top').innerHTML=items.map(()=>'<i></i>').join('');
-const bars=[...document.querySelectorAll('#top i')];
+/* ======================================================================================================== GABARITS */
+const SVG={
+ retour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ loupe:'<svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>',
+ loupe2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>',
+ lecture:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z"/></svg>',
+ coche:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ grille:'<svg class="pict" viewBox="0 0 28 28"><rect x="3" y="3" width="9" height="9"/><rect x="16" y="3" width="9" height="9"/><rect x="3" y="16" width="9" height="9"/><rect x="16" y="16" width="9" height="9"/></svg>',
+ des:'<svg class="pict" viewBox="0 0 28 28" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4c3 0 5 2 7 6s4 6 7 6h4M21 17l3 3-3 3"/><path d="M3 20h4c1.6 0 2.9-.6 4-1.6M16 9.6C17.1 8.6 18.4 8 20 8h5M21 5l3 3-3 3"/></svg>'
+};
+/* Le quart d'anneau est centré sur le coin haut-gauche de sa boîte : l'arc va du bord haut (en haut à gauche) au bord
+   droit, ce qui donne le quadrant bas-droit d'un anneau de centre (0, 0) ; il prolonge le mot qui le précède. */
+function ringBR(R=22,cls=''){const e=.4*R,rm=R-e/2,l=(Math.PI*rm/2).toFixed(1);
+ return `<svg class="ring ${cls}" width="${R}" height="${R}" viewBox="0 0 ${R} ${R}" aria-hidden="true" style="--l:${l}"><path d="M${rm.toFixed(2)} 0 A${rm.toFixed(2)} ${rm.toFixed(2)} 0 0 1 0 ${rm.toFixed(2)}" stroke-width="${e}"/></svg>`}
+/* quadrant haut-gauche (dates, safran) : l'anneau encadre l'angle supérieur gauche du chiffre */
+function ringTL(R=22){const e=.4*R,rm=R-e/2,l=(Math.PI*rm/2).toFixed(1);
+ return `<svg class="ring saf" width="${R}" height="${R}" viewBox="0 0 ${R} ${R}" aria-hidden="true" style="--l:${l}"><path d="M${(R-rm).toFixed(2)} ${R} A${rm.toFixed(2)} ${rm.toFixed(2)} 0 0 1 ${R} ${(R-rm).toFixed(2)}" stroke-width="${e}"/></svg>`}
 
-feed.addEventListener('click',e=>{
- const o=e.target.closest('.opt');if(o){const qq=o.closest('.qq');if(qq.dataset.done)return;qq.dataset.done=1;
-  const ok=B[+qq.dataset.i].q[2];qq.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===ok)b.classList.add('ok');else if(b===o)b.classList.add('ko')});return}
- if(e.target.id==='again')feed.scrollTo({top:0,behavior:'smooth'});
- const c=e.target.closest('.cred');if(c)showCredits(c.dataset.cred,c.dataset.t);
+const bar=(o={})=>`<header class="bar${o.sep?' sep':''}">${o.retour?`<button class="back" data-act="retour" aria-label="Retour">${SVG.retour}<span>${esc(o.retourTxt||'Retour')}</span></button>`:`<span class="marque">${esc(NOM_APPLI)}</span>`}${o.titre?`<span class="titre">${esc(o.titre)}</span>`:''}<div class="act">${o.cherche?`<a class="ico" href="#/explorer?q=" aria-label="Rechercher">${SVG.loupe2}</a>`:''}</div></header>`;
+const affiche=(b,cls='')=>`<div class="affiche ${cls}"><img src="${esc(b.poster)}" alt="" loading="lazy" decoding="async">${E.vu[b.id]&&cls!=='nobadge'?'<span class="vuband">Vu</span>':''}</div>`;
+const vuTxt=b=>E.vu[b.id]?`<span class="vu">${SVG.coche}Vu</span>`:'';
+const carteFilm=b=>`<a class="film" href="#/film/${b.id}">${affiche(b)}<span class="t">${esc(b.t)}</span><span class="m">${duree(b.d)}</span></a>`;
+const ligneFilm=(b,hl)=>`<a class="ligne-film" href="#/film/${b.id}">${affiche(b,'nobadge')}<div><div class="t">${hl?hl(b.t):esc(b.t)}</div><div class="m"><span>${esc(b.k)}</span><span>${duree(b.d)}</span>${vuTxt(b)}</div></div></a>`;
+const tuileTheme=(T,cls='')=>{const im=PAR_ID[T.img]&&T.films.includes(PAR_ID[T.img])?PAR_ID[T.img]:T.films[0];
+ return `<a class="tuile ${cls}" href="#/theme/${T.id}"><div class="img"><img src="${esc(im.poster)}" alt="" loading="lazy"></div><span class="nom">${esc(T.nom)}</span><span class="nb">${pluriel(T.films.length,'film')}</span></a>`};
+
+/* ======================================================================================================== VUES */
+const app=document.getElementById('app');
+function vueAccueil(){
+ const u=PAR_ID[UNE]||B[B.length-1],ths=themesPublies(),n=restants().length;
+ return bar({cherche:true})+`
+ <section class="une carte-in">
+  <a href="#/film/${u.id}" aria-label="${esc(u.t)}">${affiche(u)}</a>
+  <div><div class="lab">À la une</div><h2>${esc(u.t)}</h2><div class="info">${esc(u.k)}<br>${duree(u.d)}</div>
+   <a class="btn" href="#/film/${u.id}">${SVG.lecture}Regarder</a></div>
+ </section>
+ <nav class="entrees" aria-label="Choisir">
+  <a class="entree ex" href="#/explorer">${SVG.grille}<div><b>Explorer</b><br><span>${pluriel(ths.length,'thème')}, ${pluriel(B.length,'film')}</span></div></a>
+  <a class="entree sp" href="#/surprise">${SVG.des}<div><b>Surprends-moi</b><br><span>${n?`Un film au hasard`:`Tirage terminé`}</span></div></a>
+ </nav>
+ <h2 class="h-sec">Les thèmes</h2>
+ <div class="rang">${ths.map(T=>tuileTheme(T)).join('')}</div>
+ <h2 class="h-sec">Derniers films</h2>
+ <div class="films">${B.slice(-NOUVEAUTES).reverse().map(carteFilm).join('')}</div>
+ <div style="margin:22px var(--pad) 0"><a class="btn ligne" href="#/explorer">Voir tous les films par thème</a></div>
+ <p class="pied">${pluriel(Object.keys(E.vu).filter(id=>PAR_ID[id]).length,'film vu','films vus')} sur ce téléphone. <button data-act="reinit">Tout effacer</button></p>`;
+}
+
+function vueExplorer(q){
+ const ths=themesPublies();
+ return bar({retour:true,retourTxt:'Accueil'})+`
+ <h1 class="h-page">Explorer${ringBR(26)}</h1>
+ <div class="cherche${q?' plein':''}">${SVG.loupe}<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Titre, personnage, mot-clé" value="${esc(q||'')}" aria-label="Rechercher un film"><button class="eff" data-act="effacer" aria-label="Effacer">×</button></div>
+ <div id="res"></div>
+ <div id="themes">${ths.length?`<h2 class="h-sec" style="margin-top:26px">Les thèmes</h2><div class="grille">${ths.map((T,i)=>tuileTheme(T,i===0&&ths.length%2?'large':'')).join('')}</div>`:'<p class="vide">Aucun film publié pour le moment.</p>'}</div>`;
+}
+function rechercher(q){
+ const res=document.getElementById('res'),th=document.getElementById('themes');if(!res)return;
+ const m=norm(q).trim().split(/\s+/).filter(Boolean);
+ document.querySelector('.cherche').classList.toggle('plein',!!q);
+ if(!m.length){res.innerHTML='';th.style.display='';return}
+ th.style.display='none';
+ const sc=B.map(b=>{const t=norm(b.t),kw=norm(b.kw)+' '+norm(b.k)+' '+b.ths.map(x=>{const[a,c]=x.split('/'),T=THEMES.find(T=>T.id===a);return norm(T?.nom)+' '+norm((T?.subs||[]).find(s=>s.id===c)?.nom)}).join(' '),r=norm(b.r);
+  let s=0;for(const w of m){if(t.includes(w))s+=t.startsWith(w)||t.includes(' '+w)?10:6;else if(kw.includes(w))s+=4;else if(r.includes(w))s+=1;else return [b,0]}return [b,s]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].n-b[0].n);
+ const hl=t=>{let h=esc(t);m.forEach(w=>{const i=norm(t).indexOf(w);if(i>=0&&w.length>1){const o=t.slice(i,i+w.length);h=h.replace(esc(o),`<mark>${esc(o)}</mark>`)}});return h};
+ res.innerHTML=sc.length?`<p class="sous" style="margin-bottom:8px">${pluriel(sc.length,'résultat')}</p><div class="lignes">${sc.map(([b])=>ligneFilm(b,hl)).join('')}</div>`:`<p class="vide">Aucun film ne correspond à « ${esc(q)} ». Essaie un nom, une date ou un thème.</p>`;
+}
+
+function vueTheme(id,sub){
+ const T=themeDe(id);if(!T)return vueIntrouvable('Ce thème n’a pas encore de film.');
+ const S=sub&&T.subs.find(s=>s.id===sub);const liste=S?S.films:T.films;const n=restants(id).length;
+ return bar({retour:true,retourTxt:'Explorer',cherche:true})+`
+ <h1 class="h-page">${esc(T.nom)}${ringBR(26)}</h1>
+ <p class="sous">${pluriel(T.films.length,'film')}</p>
+ ${T.subs.length>1||(T.subs.length===1&&T.subs[0].films.length<T.films.length)?`<div class="puces" role="tablist"><a class="puce${S?'':' on'}" href="#/theme/${T.id}" role="tab" aria-selected="${!S}">Tout</a>${T.subs.map(s=>`<a class="puce${S&&S.id===s.id?' on':''}" href="#/theme/${T.id}/${s.id}" role="tab" aria-selected="${!!(S&&S.id===s.id)}">${esc(s.nom)}</a>`).join('')}</div>`:''}
+ <div class="theme-actions"><a class="btn corail" href="#/surprise/${T.id}">${SVG.des.replace('class="pict"','style="width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8"')}Surprends-moi dans ce thème</a>
+ <p class="sous" style="margin:8px 0 0;text-align:center;font-size:14px">${n?pluriel(n,'film')+' à découvrir dans ce tirage':'Tirage terminé pour ce thème'}</p></div>
+ ${S?`<h2 class="h-sec" style="margin-top:0">${esc(S.nom)}</h2>`:''}
+ <div class="films">${liste.map(carteFilm).join('')}</div>`;
+}
+
+function vueSurprise(th){
+ const T=th?themeDe(th):null;if(th&&!T)return vueIntrouvable('Ce thème n’a pas encore de film.');
+ const R=restants(th),b=PAR_ID[R[0]];const nomP=T?T.nom:'Tous les thèmes';
+ const head=bar({retour:true,retourTxt:T?T.nom:'Accueil',titre:'',sep:false});
+ if(!b){
+  const pas=portee(th).filter(b=>E.passe[b.id]&&!E.vu[b.id]).length,tot=portee(th).length;
+  return head+`<section class="fin carte-in"><h2>Tirage terminé${ringBR(24)}</h2>
+  <p>${pas?`Il n’y a plus de film à te proposer ${T?'en '+esc(T.nom.toLowerCase()):'pour le moment'}. ${pluriel(pas,'film passé est','films passés sont')} de côté.`:`Tu as vu ${tot>1?'les '+tot+' films':'le film'} ${T?'de ce thème':'publiés'}. D’autres arrivent bientôt.`}</p>
+  ${pas?`<button class="btn" data-act="revoir" data-th="${th||''}">Revoir les films passés (${pas})</button>`:''}
+  <a class="btn ligne" href="#/explorer">Explorer tous les films</a></section>`;
+ }
+ return head+`<section class="tirage carte-in" aria-live="polite">
+  <p class="portee">Surprends-moi · ${esc(nomP)}</p>
+  <a href="#/film/${b.id}" data-act="regarder" data-id="${b.id}" aria-label="Regarder ${esc(b.t)}">${affiche(b,'nobadge')}</a>
+  <h2>${esc(b.t)}</h2><p class="info">${duree(b.d)} · ${esc(b.k)}</p>
+  <div class="boutons"><button class="btn ligne" data-act="autre" data-id="${b.id}" data-th="${th||''}">Une autre</button><a class="btn" href="#/film/${b.id}" data-act="regarder" data-id="${b.id}">${SVG.lecture}Regarder</a></div>
+  <p class="reste">${R.length>1?pluriel(R.length-1,'autre film','autres films')+' dans ce tirage':'Dernier film de ce tirage'}</p></section>`;
+}
+
+function vueFilm(id){
+ const b=PAR_ID[id];if(!b)return vueIntrouvable('Ce film n’est pas (ou plus) disponible.');
+ const T=themeDe(b.ths[0]?.split('/')[0]);const deja=E.quiz[id];
+ const voisins=T?T.films.filter(x=>x.id!==id).slice(0,4):[];
+ return bar({retour:true,retourTxt:'Retour',titre:''})+`
+ <div class="lecteur"><video id="video" src="${esc(b.mp4)}" poster="${esc(b.poster)}" controls playsinline preload="metadata" data-id="${b.id}"></video></div>
+ <div class="fiche-tete"><div class="k">${esc(b.k)}</div><h1>${esc(b.t)}</h1>
+  <div class="m"><span>${duree(b.d)}</span>${T?`<a href="#/theme/${T.id}" style="text-decoration:underline">${esc(T.nom)}</a>`:''}${vuTxt(b)}</div></div>
+ <div id="vuok">${E.vu[id]?'':''}</div>
+ <section class="retenir"><h2>À retenir${ringBR(22)}</h2><p>${esc(b.r)}</p>${b.key?`<div class="cle">${ringTL(20)}<span>${esc(b.key)}</span></div>`:''}</section>
+ ${b.q?`<section class="quiz"><h2>Quiz</h2><p class="q">${esc(b.q[0])}</p><div class="opts" data-id="${b.id}">${b.q[1].map((o,j)=>`<button class="opt${deja!=null?(j===b.q[2]?' ok':j===deja?' ko':''):''}" data-j="${j}"${deja!=null?' disabled':''}>${esc(o)}${deja!=null&&j===b.q[2]?`<span class="vu">${SVG.coche}</span>`:''}</button>`).join('')}</div><p class="res">${deja!=null?(deja===b.q[2]?'Bonne réponse.':'La bonne réponse : '+esc(b.q[1][b.q[2]])+'.'):''}</p></section>`:''}
+ <div class="credits-l">${b.cred?`<button class="lien" data-act="credits" data-cred="${esc(b.cred)}" data-t="${esc(b.t)}">Sources et crédits</button>`:''}<span class="src">Production ${esc(b.src)}</span></div>
+ ${voisins.length?`<h2 class="h-sec">Dans le même thème</h2><div class="films">${voisins.map(carteFilm).join('')}</div>`:''}`;
+}
+function vueIntrouvable(msg){return bar({retour:true})+`<section class="fin"><h2>Introuvable</h2><p>${esc(msg)}</p><a class="btn" href="#/">Accueil</a></section>`}
+
+/* ======================================================================================================== NAVIGATION */
+const pos={};let route='';
+function lire(){const h=location.hash.replace(/^#/,'')||'/';const [p,qs]=h.split('?');return {p:p.split('/').filter(Boolean),q:new URLSearchParams(qs||'')}}
+function rendre(){
+ pos[route]=window.scrollY;
+ const {p,q}=lire();route=location.hash||'#/';
+ let html,titre=NOM_APPLI;
+ if(!p.length)html=vueAccueil();
+ else if(p[0]==='explorer'){html=vueExplorer(q.get('q'));titre='Explorer · '+NOM_APPLI}
+ else if(p[0]==='theme'){html=vueTheme(p[1],p[2]);titre=(themeDe(p[1])?.nom||'Thème')+' · '+NOM_APPLI}
+ else if(p[0]==='surprise'){html=vueSurprise(p[1]);titre='Surprends-moi · '+NOM_APPLI}
+ else if(p[0]==='film'){html=vueFilm(p[1]);titre=(PAR_ID[p[1]]?.t||'Film')+' · '+NOM_APPLI}
+ else html=vueIntrouvable('Cette page n’existe pas.');
+ document.title=titre;app.innerHTML=html;
+ window.scrollTo(0,p[0]==='film'||p[0]==='surprise'?0:(pos[route]||0));
+ if(p[0]==='explorer'){const i=document.getElementById('q');if(q.has('q')){rechercher(q.get('q')||'');if(q.get('q')!==null&&!q.get('q'))i.focus()}}
+ const v=document.getElementById('video');
+ if(v){v.addEventListener('ended',()=>{marquerVu(v.dataset.id);majVu()});
+  v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration-0.6){marquerVu(v.dataset.id);majVu()}})}
+}
+function majVu(){const m=document.querySelector('.fiche-tete .m');if(m&&!m.querySelector('.vu'))m.insertAdjacentHTML('beforeend',`<span class="vu">${SVG.coche}Vu</span>`);
+ const z=document.getElementById('vuok');if(z&&!z.innerHTML)z.innerHTML=`<div class="vu-ok">${SVG.coche}Film vu jusqu’au bout : il ne ressortira plus au tirage.</div>`}
+function retour(){if(history.length>1&&sessionStorage.getItem('nav'))history.back();else location.hash='#/'}
+addEventListener('hashchange',()=>{sessionStorage.setItem('nav','1');rendre()});
+
+let tq;
+app.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value;clearTimeout(tq);rechercher(v);tq=setTimeout(()=>history.replaceState(null,'','#/explorer?q='+encodeURIComponent(v)),250)}});
+app.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter')e.target.blur()});
+app.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');
+ const o=e.target.closest('.opt');
+ if(o&&!o.disabled){const box=o.closest('.opts'),id=box.dataset.id,b=PAR_ID[id],j=+o.dataset.j;E.quiz[id]=j;sauver();
+  box.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===b.q[2]){x.classList.add('ok');x.insertAdjacentHTML('beforeend',`<span class="vu">${SVG.coche}</span>`)}else if(x===o)x.classList.add('ko')});
+  box.nextElementSibling.textContent=j===b.q[2]?'Bonne réponse.':'La bonne réponse : '+b.q[1][b.q[2]]+'.';return}
+ if(!a)return;const act=a.dataset.act;
+ if(act==='retour'){e.preventDefault();retour()}
+ else if(act==='autre'){passer(a.dataset.id);toast('Film passé : il ne ressortira pas au tirage.');rendre()}
+ else if(act==='regarder'){sousLePaquet(a.dataset.id)}
+ else if(act==='revoir'){const n=revoirPasses(a.dataset.th||null);toast(pluriel(n,'film remis','films remis')+' dans le tirage.');rendre()}
+ else if(act==='effacer'){const i=document.getElementById('q');i.value='';rechercher('');history.replaceState(null,'','#/explorer?q=');i.focus()}
+ else if(act==='credits')showCredits(a.dataset.cred,a.dataset.t);
+ else if(act==='reinit'){if(confirm('Effacer les films vus, passés et les réponses aux quiz enregistrés sur ce téléphone ?')){localStorage.removeItem(ETAT_CLE);charger();rendre();toast('Tout est effacé.')}}
 });
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+addEventListener('scroll',()=>{const b=document.querySelector('.bar');if(b)b.classList.toggle('sep',scrollY>4)},{passive:true});
+addEventListener('storage',e=>{if(e.key===ETAT_CLE){charger();rendre()}});
 
 /* Sources et crédits : générés automatiquement à partir du registre des sources (dépôt des vidéos, dossier credits/) */
-const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const lien=(u,l)=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l);
 async function showCredits(url,titre){
  const dlg=document.getElementById('credits'),box=dlg.querySelector('.in');
- box.innerHTML=`<div class="hd"><h2>Sources et crédits</h2><button class="close">Fermer</button></div><p>${esc(titre)}</p><p class="note">Chargement…</p>`;
- dlg.showModal();
+ const hd=`<div class="hd"><h2>Sources et crédits</h2><button class="close">Fermer</button></div><p>${esc(titre)}</p>`;
+ box.innerHTML=hd+`<p class="note">Chargement…</p>`;dlg.showModal();box.scrollTop=0;
  try{
   const d=await (await fetch(url,{cache:'no-cache'})).json();
-  box.innerHTML=`<div class="hd"><h2>Sources et crédits</h2><button class="close">Fermer</button></div><p>${esc(titre)}</p>`+d.sections.map(s=>`<h3>${esc(s.titre)}</h3><ul>${s.elements.map(x=>`<li><b>${esc(x.titre)}</b><span>${esc(x.auteur)}${x.dates_auteur?` (${esc(x.dates_auteur)})`:''}${x.date?` · ${esc(x.date)}`:''}</span>${x.institution?`<span>${esc(x.institution)}</span>`:''}<span>${x.source?lien(x.source,'Source'):''}${x.source&&x.licence?' · ':''}${x.licence?lien(x.licence_url,x.licence):''}</span>${x.modification?`<span>${esc(x.modification)}</span>`:''}</li>`).join('')}</ul>`).join('')+`<p class="note">${esc(d.note)} ${lien(d.registre,'Registre complet des sources')}.</p>`;
+  box.innerHTML=hd+d.sections.map(s=>`<h3>${esc(s.titre)}</h3><ul>${s.elements.map(x=>`<li><b>${esc(x.titre)}</b><span>${esc(x.auteur)}${x.dates_auteur?` (${esc(x.dates_auteur)})`:''}${x.date?` · ${esc(x.date)}`:''}</span>${x.institution?`<span>${esc(x.institution)}</span>`:''}<span>${x.source?lien(x.source,'Source'):''}${x.source&&x.licence?' · ':''}${x.licence?lien(x.licence_url,x.licence):''}</span>${x.modification?`<span>${esc(x.modification)}</span>`:''}</li>`).join('')}</ul>`).join('')+`<p class="note">${esc(d.note)} ${lien(d.registre,'Registre complet des sources')}.</p>`;
  }catch(err){box.querySelector('.note').textContent='Impossible de charger les crédits pour le moment.'}
 }
 document.getElementById('credits').addEventListener('click',e=>{if(e.target.closest('.close')||e.target.id==='credits')e.currentTarget.close()});
 
-/* N'insère le lecteur YouTube que sur l'écran visible, et le retire en le quittant (la vidéo s'arrête). */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
- const c=e.target,n=+c.dataset.n;
- if(e.isIntersecting){bars.forEach((b,k)=>b.classList.toggle('on',k<=n));
-  if(EMBED&&c.dataset.v){const box=c.querySelector('.vid');if(!box.firstChild)box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.v}?rel=0&playsinline=1&modestbranding=1" title="${c.querySelector('h2').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}}
- else if(EMBED&&c.dataset.v){c.querySelector('.vid').innerHTML=''}
- else{const v=c.querySelector('video');if(v&&!v.paused)v.pause()}
-}),{threshold:.6});
-feed.querySelectorAll('.card').forEach(c=>io.observe(c));
+charger();rendre();
 }
 </script>
 </body>
