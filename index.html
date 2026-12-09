@@ -53,32 +53,32 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
 .sous{color:var(--gris);font-size:16px;margin:8px var(--pad) 0}
 .gris{color:var(--gris)}
 
-/* accueil : film à la une */
-.une{margin:8px var(--pad) 0;display:grid;grid-template-columns:46% 1fr;gap:16px;align-items:end}
 .affiche{position:relative;aspect-ratio:9/16;background:var(--doc);overflow:hidden;border-radius:4px}
 .affiche img{width:100%;height:100%;object-fit:cover}
-.une .lab{font-size:14px;font-weight:600;color:var(--corail);text-transform:none;margin-bottom:6px}
-.une h2{font-size:28px;line-height:1.05}
-.une .info{font-size:15px;color:var(--gris);margin-top:8px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--noir);color:#fff;font-weight:600;font-size:17px;cursor:pointer;width:100%}
 .btn svg{width:18px;height:18px;fill:currentColor}
 .btn.ligne{background:#fff;color:var(--noir);box-shadow:inset 0 0 0 1.5px var(--noir)}
 .btn.corail{background:var(--corail)}
-.une .btn{margin-top:16px}
 
-/* deux entrées */
-.entrees{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px var(--pad) 0}
-.entree{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;padding:16px;border-radius:6px;color:#fff;overflow:hidden;cursor:pointer;border:0;text-align:left}
-.entree.ex{background:var(--noir)}
-.entree.sp{background:var(--corail)}
-.entree b{font-weight:640;font-size:23px;line-height:1.05;letter-spacing:-.01em}
-.entree span{font-size:14px;opacity:.9;line-height:1.3}
-.entree svg.pict{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8}
+/* accueil : vedette type lecteur, bouton Surprends-moi, thèmes */
+.vedette{position:relative;display:block;margin:2px var(--pad) 0;height:min(calc(100vw - 2 * var(--pad)),42dvh,440px);overflow:hidden;border-radius:6px;background:var(--noir);color:#fff}
+.vedette img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.vedette:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(17,17,17,0),rgba(17,17,17,.78));pointer-events:none}
+.vedette .txt{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.vedette .lab{font-size:14px;font-weight:600;opacity:.92}
+.vedette h2{font-size:clamp(28px,8.4vw,38px);line-height:1.02;margin-top:2px;display:flex;align-items:flex-end;gap:8px;text-wrap:balance}
+.vedette .bas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.vedette .voir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:#fff;color:var(--noir);font-weight:600;font-size:16px}
+.vedette .voir svg{width:16px;height:16px;fill:currentColor}
+.vedette .du{font-size:15px;opacity:.9}
+.surprise-btn{margin:12px var(--pad) 0;min-height:56px;font-size:18px;width:auto}
+.surprise-btn svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8}
+.accueil-themes{margin-top:24px}
+.accueil-themes .h-sec{margin:0 var(--pad) 10px;font-size:22px}
+.accueil-themes .grille{gap:14px 12px}
+.accueil-themes .tuile .nom{font-size:17px;margin-top:6px}
 
-/* rangée horizontale de thèmes (accueil) */
-.rang{display:flex;gap:12px;overflow-x:auto;padding:0 var(--pad) 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.rang::-webkit-scrollbar{display:none}
-.rang .tuile{flex:0 0 42%;scroll-snap-align:start}
+
 
 /* tuiles de thème */
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:0 var(--pad)}
@@ -166,8 +166,6 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
 .lien{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--doc);font-weight:550;font-size:15px;border:0;cursor:pointer}
 .src{font-size:14px;color:var(--gris)}
 .suite{margin-top:8px}
-.vu-ok{display:flex;align-items:center;gap:8px;margin:16px var(--pad) 0;padding:12px 14px;background:rgba(14,106,115,.08);border-radius:10px;color:var(--canard);font-weight:600;font-size:15px}
-.vu-ok svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6}
 
 /* sources et crédits */
 #credits{width:min(100vw,560px);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#fff;color:var(--noir)}
@@ -201,8 +199,7 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
    n'en dépendent pas (clé ETAT_CLE). */
 const NOM_APPLI='Culture Scroll';
 const ETAT_CLE='etat-appli-v1';
-const UNE='guerre-froide';
-const NOUVEAUTES=6;              // nombre de films récents sur l'accueil (les derniers de B)           // film à la une (slug) ; s'il n'est pas publié, le plus récent de B
+const UNE='guerre-froide';           // film à la une (slug) ; s'il n'est pas publié, le plus récent de B
 
 /* Thèmes de l'appli et rattachement des 9 domaines du corpus de référence (199 sujets) :
    1 Antiquité et Moyen Âge → histoire/antiquite ou histoire/moyen-age · 2 Histoire de France → histoire/france ·
@@ -265,13 +262,14 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&
 const pluriel=(n,s,p)=>`${n} ${n>1?(p||s+'s'):s}`;
 
 /* ======================================================================================================== ÉTAT (téléphone)
-   vu : films regardés jusqu'au bout · passe : films passés au tirage (sortis du paquet) · ordre : le paquet mélangé,
-   commun au tirage global et aux tirages par thème · quiz : réponses données. Un film publié après coup est glissé à
+   vu : films regardés jusqu'au bout (sortis du tirage, toujours accessibles par les thèmes) · ordre : le paquet
+   mélangé, commun au tirage global et aux tirages par thème ; « Une autre » remet le film au fond du paquet · quiz : réponses données. Un film publié après coup est glissé à
    une place au hasard dans le paquet, sans rien remettre à zéro. */
 let E;
 function charger(){
  try{E=JSON.parse(localStorage.getItem(ETAT_CLE))||{}}catch(e){E={}}
- E.vu=E.vu||{};E.passe=E.passe||{};E.quiz=E.quiz||{};E.ordre=Array.isArray(E.ordre)?E.ordre:[];
+ E.vu=E.vu||{};delete E.passe;   // préversion précédente : les films « passés » reviennent dans le paquet
+ E.quiz=E.quiz||{};E.ordre=Array.isArray(E.ordre)?E.ordre:[];
  const connus=new Set(E.ordre);
  if(!E.ordre.length){E.ordre=melanger(B.map(b=>b.id))}
  else B.forEach(b=>{if(!connus.has(b.id))E.ordre.splice(Math.floor(Math.random()*(E.ordre.length+1)),0,b.id)});
@@ -280,16 +278,10 @@ function charger(){
 function sauver(){try{localStorage.setItem(ETAT_CLE,JSON.stringify(E))}catch(e){}}
 function melanger(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const portee=(th)=>B.filter(b=>!th||dans(b,th));
-const restants=th=>{const ok=new Set(portee(th).map(b=>b.id));return E.ordre.filter(id=>ok.has(id)&&PAR_ID[id]&&!E.vu[id]&&!E.passe[id])};
-function marquerVu(id){if(!E.vu[id]){E.vu[id]=Date.now();delete E.passe[id];sauver()}}
-function passer(id){E.passe[id]=Date.now();sauver()}
+const restants=th=>{const ok=new Set(portee(th).map(b=>b.id));return E.ordre.filter(id=>ok.has(id)&&PAR_ID[id]&&!E.vu[id])};
+function marquerVu(id){if(!E.vu[id]){E.vu[id]=Date.now();sauver()}}
 function sousLePaquet(id){const i=E.ordre.indexOf(id);if(i>=0){E.ordre.splice(i,1);E.ordre.push(id);sauver()}}
-function revoirPasses(th){
- const ids=portee(th).map(b=>b.id).filter(id=>E.passe[id]&&!E.vu[id]);
- ids.forEach(id=>{delete E.passe[id];E.ordre.splice(E.ordre.indexOf(id),1)});
- melanger(ids).forEach(id=>E.ordre.splice(Math.floor(Math.random()*(E.ordre.length+1)),0,id));
- sauver();return ids.length;
-}
+const dernier={};   // tirage → film refusé alors qu'il était le seul restant (non reproposé aussitôt)
 
 /* ======================================================================================================== GABARITS */
 const SVG={
@@ -298,7 +290,6 @@ const SVG={
  loupe2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>',
  lecture:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z"/></svg>',
  coche:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
- grille:'<svg class="pict" viewBox="0 0 28 28"><rect x="3" y="3" width="9" height="9"/><rect x="16" y="3" width="9" height="9"/><rect x="3" y="16" width="9" height="9"/><rect x="16" y="16" width="9" height="9"/></svg>',
  des:'<svg class="pict" viewBox="0 0 28 28" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4c3 0 5 2 7 6s4 6 7 6h4M21 17l3 3-3 3"/><path d="M3 20h4c1.6 0 2.9-.6 4-1.6M16 9.6C17.1 8.6 18.4 8 20 8h5M21 5l3 3-3 3"/></svg>'
 };
 /* Le quart d'anneau est centré sur le coin haut-gauche de sa boîte : l'arc va du bord haut (en haut à gauche) au bord
@@ -320,22 +311,16 @@ const tuileTheme=(T,cls='')=>{const im=PAR_ID[T.img]&&T.films.includes(PAR_ID[T.
 /* ======================================================================================================== VUES */
 const app=document.getElementById('app');
 function vueAccueil(){
- const u=PAR_ID[UNE]||B[B.length-1],ths=themesPublies(),n=restants().length;
+ const u=PAR_ID[UNE]||B[B.length-1],ths=themesPublies();
  return bar({cherche:true})+`
- <section class="une carte-in">
-  <a href="#/film/${u.id}" aria-label="${esc(u.t)}">${affiche(u)}</a>
-  <div><div class="lab">À la une</div><h2>${esc(u.t)}</h2><div class="info">${esc(u.k)}<br>${duree(u.d)}</div>
-   <a class="btn" href="#/film/${u.id}">${SVG.lecture}Regarder</a></div>
- </section>
- <nav class="entrees" aria-label="Choisir">
-  <a class="entree ex" href="#/explorer">${SVG.grille}<div><b>Explorer</b><br><span>${pluriel(ths.length,'thème')}, ${pluriel(B.length,'film')}</span></div></a>
-  <a class="entree sp" href="#/surprise">${SVG.des}<div><b>Surprends-moi</b><br><span>${n?`Un film au hasard`:`Tirage terminé`}</span></div></a>
- </nav>
- <h2 class="h-sec">Les thèmes</h2>
- <div class="rang">${ths.map(T=>tuileTheme(T)).join('')}</div>
- <h2 class="h-sec">Derniers films</h2>
- <div class="films">${B.slice(-NOUVEAUTES).reverse().map(carteFilm).join('')}</div>
- <div style="margin:22px var(--pad) 0"><a class="btn ligne" href="#/explorer">Voir tous les films par thème</a></div>
+ <a class="vedette carte-in" href="#/film/${u.id}" data-act="lire" data-id="${u.id}" aria-label="Voir le film ${esc(u.t)}">
+  <img src="${esc(u.poster)}" alt="" fetchpriority="high">
+  <div class="txt"><div class="lab">À la une</div><h2>${esc(u.t)}${ringBR(28)}</h2>
+   <div class="bas"><span class="voir">${SVG.lecture}Voir le film</span><span class="du">${duree(u.d)}</span></div></div>
+ </a>
+ <a class="btn corail surprise-btn" href="#/surprise">${SVG.des.replace('class="pict"','')}Surprends-moi</a>
+ <section class="accueil-themes"><h2 class="h-sec">Thèmes</h2>
+ <div class="grille">${ths.map((T,i)=>tuileTheme(T,i===0&&ths.length%2?'large':'')).join('')}</div></section>
  <p class="pied">${pluriel(Object.keys(E.vu).filter(id=>PAR_ID[id]).length,'film vu','films vus')} sur ce téléphone. <button data-act="reinit">Tout effacer</button></p>`;
 }
 
@@ -376,19 +361,20 @@ function vueSurprise(th){
  const T=th?themeDe(th):null;if(th&&!T)return vueIntrouvable('Ce thème n’a pas encore de film.');
  const R=restants(th),b=PAR_ID[R[0]];const nomP=T?T.nom:'Tous les thèmes';
  const head=bar({retour:true,retourTxt:T?T.nom:'Accueil',titre:'',sep:false});
- if(!b){
-  const pas=portee(th).filter(b=>E.passe[b.id]&&!E.vu[b.id]).length,tot=portee(th).length;
-  return head+`<section class="fin carte-in"><h2>Tirage terminé${ringBR(24)}</h2>
-  <p>${pas?`Il n’y a plus de film à te proposer ${T?'en '+esc(T.nom.toLowerCase()):'pour le moment'}. ${pluriel(pas,'film passé est','films passés sont')} de côté.`:`Tu as vu ${tot>1?'les '+tot+' films':'le film'} ${T?'de ce thème':'publiés'}. D’autres arrivent bientôt.`}</p>
-  ${pas?`<button class="btn" data-act="revoir" data-th="${th||''}">Revoir les films passés (${pas})</button>`:''}
-  <a class="btn ligne" href="#/explorer">Explorer tous les films</a></section>`;
- }
+ const autres=th?restants().filter(id=>id!==R[0]).length:0;
+ const versThemes=`<a class="btn" href="#/explorer">Voir les thèmes</a>${autres?`<a class="btn ligne" href="#/surprise">Surprends-moi dans tous les thèmes</a>`:''}`;
+ if(!b){const tot=portee(th).length;
+  return head+`<section class="fin carte-in"><h2>Tout est vu${ringBR(24)}</h2>
+  <p>Tu as vu ${tot>1?'les '+tot+' films':'le film'} ${T?'de ce thème':'publiés'}. ${tot>1?'Ils restent accessibles':'Il reste accessible'} par les thèmes ; d’autres films arrivent bientôt.</p>${versThemes}</section>`}
+ if(R.length===1&&dernier[th||'']===b.id){
+  return head+`<section class="fin carte-in"><h2>C’est le dernier${ringBR(24)}</h2>
+  <p>Il ne reste plus d’autre film à découvrir ${T?'dans ce thème':'pour le moment'}. Choisis un thème pour revoir ou découvrir d’autres films.</p>${versThemes}</section>`}
  return head+`<section class="tirage carte-in" aria-live="polite">
   <p class="portee">Surprends-moi · ${esc(nomP)}</p>
-  <a href="#/film/${b.id}" data-act="regarder" data-id="${b.id}" aria-label="Regarder ${esc(b.t)}">${affiche(b,'nobadge')}</a>
+  <a href="#/film/${b.id}" data-act="lire" data-paquet="1" data-id="${b.id}" aria-label="Regarder ${esc(b.t)}">${affiche(b,'nobadge')}</a>
   <h2>${esc(b.t)}</h2><p class="info">${duree(b.d)} · ${esc(b.k)}</p>
-  <div class="boutons"><button class="btn ligne" data-act="autre" data-id="${b.id}" data-th="${th||''}">Une autre</button><a class="btn" href="#/film/${b.id}" data-act="regarder" data-id="${b.id}">${SVG.lecture}Regarder</a></div>
-  <p class="reste">${R.length>1?pluriel(R.length-1,'autre film','autres films')+' dans ce tirage':'Dernier film de ce tirage'}</p></section>`;
+  <div class="boutons"><button class="btn ligne" data-act="autre" data-id="${b.id}" data-th="${th||''}">Une autre</button><a class="btn" href="#/film/${b.id}" data-act="lire" data-paquet="1" data-id="${b.id}">${SVG.lecture}Regarder</a></div>
+  <p class="reste">${R.length>1?pluriel(R.length,'film','films')+' à découvrir dans ce tirage':'Dernier film à découvrir dans ce tirage'}</p></section>`;
 }
 
 function vueFilm(id){
@@ -399,7 +385,6 @@ function vueFilm(id){
  <div class="lecteur"><video id="video" src="${esc(b.mp4)}" poster="${esc(b.poster)}" controls playsinline preload="metadata" data-id="${b.id}"></video></div>
  <div class="fiche-tete"><div class="k">${esc(b.k)}</div><h1>${esc(b.t)}</h1>
   <div class="m"><span>${duree(b.d)}</span>${T?`<a href="#/theme/${T.id}" style="text-decoration:underline">${esc(T.nom)}</a>`:''}${vuTxt(b)}</div></div>
- <div id="vuok">${E.vu[id]?'':''}</div>
  <section class="retenir"><h2>À retenir${ringBR(22)}</h2><p>${esc(b.r)}</p>${b.key?`<div class="cle">${ringTL(20)}<span>${esc(b.key)}</span></div>`:''}</section>
  ${b.q?`<section class="quiz"><h2>Quiz</h2><p class="q">${esc(b.q[0])}</p><div class="opts" data-id="${b.id}">${b.q[1].map((o,j)=>`<button class="opt${deja!=null?(j===b.q[2]?' ok':j===deja?' ko':''):''}" data-j="${j}"${deja!=null?' disabled':''}>${esc(o)}${deja!=null&&j===b.q[2]?`<span class="vu">${SVG.coche}</span>`:''}</button>`).join('')}</div><p class="res">${deja!=null?(deja===b.q[2]?'Bonne réponse.':'La bonne réponse : '+esc(b.q[1][b.q[2]])+'.'):''}</p></section>`:''}
  <div class="credits-l">${b.cred?`<button class="lien" data-act="credits" data-cred="${esc(b.cred)}" data-t="${esc(b.t)}">Sources et crédits</button>`:''}<span class="src">Production ${esc(b.src)}</span></div>
@@ -409,10 +394,10 @@ function vueIntrouvable(msg){return bar({retour:true})+`<section class="fin"><h2
 
 /* ======================================================================================================== NAVIGATION */
 const pos={};let route='';
-function lire(){const h=location.hash.replace(/^#/,'')||'/';const [p,qs]=h.split('?');return {p:p.split('/').filter(Boolean),q:new URLSearchParams(qs||'')}}
+function lireRoute(){const h=location.hash.replace(/^#/,'')||'/';const [p,qs]=h.split('?');return {p:p.split('/').filter(Boolean),q:new URLSearchParams(qs||'')}}
 function rendre(){
  pos[route]=window.scrollY;
- const {p,q}=lire();route=location.hash||'#/';
+ const {p,q}=lireRoute();
  let html,titre=NOM_APPLI;
  if(!p.length)html=vueAccueil();
  else if(p[0]==='explorer'){html=vueExplorer(q.get('q'));titre='Explorer · '+NOM_APPLI}
@@ -420,17 +405,22 @@ function rendre(){
  else if(p[0]==='surprise'){html=vueSurprise(p[1]);titre='Surprends-moi · '+NOM_APPLI}
  else if(p[0]==='film'){html=vueFilm(p[1]);titre=(PAR_ID[p[1]]?.t||'Film')+' · '+NOM_APPLI}
  else html=vueIntrouvable('Cette page n’existe pas.');
- document.title=titre;app.innerHTML=html;
+ document.title=titre;app.innerHTML=html;route=location.hash||'#/';
  window.scrollTo(0,p[0]==='film'||p[0]==='surprise'?0:(pos[route]||0));
  if(p[0]==='explorer'){const i=document.getElementById('q');if(q.has('q')){rechercher(q.get('q')||'');if(q.get('q')!==null&&!q.get('q'))i.focus()}}
  const v=document.getElementById('video');
  if(v){v.addEventListener('ended',()=>{marquerVu(v.dataset.id);majVu()});
   v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration-0.6){marquerVu(v.dataset.id);majVu()}})}
 }
-function majVu(){const m=document.querySelector('.fiche-tete .m');if(m&&!m.querySelector('.vu'))m.insertAdjacentHTML('beforeend',`<span class="vu">${SVG.coche}Vu</span>`);
- const z=document.getElementById('vuok');if(z&&!z.innerHTML)z.innerHTML=`<div class="vu-ok">${SVG.coche}Film vu jusqu’au bout : il ne ressortira plus au tirage.</div>`}
+function majVu(){const m=document.querySelector('.fiche-tete .m');if(m&&!m.querySelector('.vu'))m.insertAdjacentHTML('beforeend',`<span class="vu">${SVG.coche}Vu</span>`);}
+function lire(id,paquet){
+ if(paquet)sousLePaquet(id);
+ history.pushState(null,'','#/film/'+id);sessionStorage.setItem('nav','1');rendre();
+ const v=document.getElementById('video');if(v){const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+}
 function retour(){if(history.length>1&&sessionStorage.getItem('nav'))history.back();else location.hash='#/'}
-addEventListener('hashchange',()=>{sessionStorage.setItem('nav','1');rendre()});
+const suivre=()=>{if((location.hash||'#/')!==route){sessionStorage.setItem('nav','1');rendre()}};
+addEventListener('hashchange',suivre);addEventListener('popstate',suivre);
 
 let tq;
 app.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value;clearTimeout(tq);rechercher(v);tq=setTimeout(()=>history.replaceState(null,'','#/explorer?q='+encodeURIComponent(v)),250)}});
@@ -443,12 +433,11 @@ app.addEventListener('click',e=>{
   box.nextElementSibling.textContent=j===b.q[2]?'Bonne réponse.':'La bonne réponse : '+b.q[1][b.q[2]]+'.';return}
  if(!a)return;const act=a.dataset.act;
  if(act==='retour'){e.preventDefault();retour()}
- else if(act==='autre'){passer(a.dataset.id);toast('Film passé : il ne ressortira pas au tirage.');rendre()}
- else if(act==='regarder'){sousLePaquet(a.dataset.id)}
- else if(act==='revoir'){const n=revoirPasses(a.dataset.th||null);toast(pluriel(n,'film remis','films remis')+' dans le tirage.');rendre()}
+ else if(act==='autre'){const th=a.dataset.th||null;if(restants(th).length===1)dernier[th||'']=a.dataset.id;sousLePaquet(a.dataset.id);rendre()}
+ else if(act==='lire'){e.preventDefault();lire(a.dataset.id,a.dataset.paquet)}
  else if(act==='effacer'){const i=document.getElementById('q');i.value='';rechercher('');history.replaceState(null,'','#/explorer?q=');i.focus()}
  else if(act==='credits')showCredits(a.dataset.cred,a.dataset.t);
- else if(act==='reinit'){if(confirm('Effacer les films vus, passés et les réponses aux quiz enregistrés sur ce téléphone ?')){localStorage.removeItem(ETAT_CLE);charger();rendre();toast('Tout est effacé.')}}
+ else if(act==='reinit'){if(confirm('Effacer les films vus et les réponses aux quiz enregistrés sur ce téléphone ?')){localStorage.removeItem(ETAT_CLE);charger();rendre();toast('Tout est effacé.')}}
 });
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 addEventListener('scroll',()=>{const b=document.querySelector('.bar');if(b)b.classList.toggle('sep',scrollY>4)},{passive:true});
