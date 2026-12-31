@@ -64,7 +64,7 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
 
 /* accueil : vedette type lecteur, bouton Surprends-moi, thèmes */
 .vedette{position:relative;display:block;margin:2px var(--pad) 0;height:min(calc(100vw - 2 * var(--pad)),42dvh,440px);overflow:hidden;border-radius:6px;background:var(--noir);color:#fff}
-.vedette img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.vedette img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .vedette:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(17,17,17,0),rgba(17,17,17,.78));pointer-events:none}
 .vedette .txt{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
 .vedette .lab{font-size:14px;font-weight:600;opacity:.92}
@@ -87,6 +87,7 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
 .tuile{display:block;cursor:pointer}
 .tuile .img{aspect-ratio:1/1;overflow:hidden;background:var(--doc);border-radius:4px}
 .tuile .img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.tuile .img.vig img{object-position:50% 50%}
 .tuile .nom{display:block;margin-top:8px;font-weight:620;font-size:18px;line-height:1.15}
 .tuile .nb{display:block;font-size:14px;color:var(--gris)}
 .tuile.large{grid-column:1/-1}
@@ -155,8 +156,8 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
 .retenir{margin:26px var(--pad) 0;padding-top:22px;border-top:1px solid var(--filet)}
 .retenir h2{font-size:26px;display:flex;align-items:flex-end;gap:8px}
 .retenir p{font-size:18px;line-height:1.55;margin:14px 0 0}
-.cle{display:inline-flex;align-items:flex-start;gap:6px;margin-top:18px;font-weight:640;font-size:30px;line-height:1}
-.cle .ring{transform:translateY(-6px)}
+.retenir .attente{font-size:16px;color:var(--gris);margin:10px 0 0}
+.quiz .passer{margin-top:14px}
 .quiz{margin:26px var(--pad) 0;padding-top:22px;border-top:1px solid var(--filet)}
 .quiz h2{font-size:26px}
 .quiz .q{font-size:18px;font-weight:500;margin:12px 0 12px}
@@ -210,14 +211,16 @@ const UNE='guerre-froide';           // film à la une (slug) ; s'il n'est pas p
    3 Bouleversements de l'histoire mondiale → histoire/monde · 4 Géopolitique et monde contemporain → politique/geopolitique ·
    5 Politique, institutions et grands concepts → politique/institutions · 6 Économie → economie · 7 Sciences → sciences ·
    8 Philosophie → philosophie · 9 Arts, littérature et références culturelles → arts.
-   Seuls les thèmes et sous-thèmes qui ont au moins un film publié sont affichés. */
+   Seuls les thèmes et sous-thèmes qui ont au moins un film publié sont affichés.
+   Image de la tuile : vig (vignette carrée recadrée d'une ressource VÉRIFIÉ, img/themes/, sources et cadrages dans
+   img/themes/sources.json, refaite par outils/vignettes_themes.py) ou, à défaut, affiche du film img (portrait). */
 const THEMES=[
  {id:'histoire',nom:'Histoire',img:'napoleon-da',subs:[{id:'antiquite',nom:'Antiquité'},{id:'moyen-age',nom:'Moyen Âge'},{id:'france',nom:'Histoire de France'},{id:'monde',nom:'Histoire du monde'}]},
- {id:'sciences',nom:'Sciences',img:'darwin',subs:[]},
- {id:'arts',nom:'Arts et littérature',subs:[]},
- {id:'economie',nom:'Économie',subs:[]},
- {id:'philosophie',nom:'Philosophie',subs:[]},
- {id:'politique',nom:'Politique et société',subs:[{id:'geopolitique',nom:'Géopolitique'},{id:'institutions',nom:'Institutions et grands concepts'}]}
+ {id:'sciences',nom:'Sciences',vig:'img/themes/sciences.jpg',subs:[]},
+ {id:'arts',nom:'Arts et littérature',img:'victor-hugo',subs:[]},
+ {id:'economie',nom:'Économie',vig:'img/themes/economie.jpg',subs:[]},
+ {id:'philosophie',nom:'Philosophie',img:'camus',subs:[]},
+ {id:'politique',nom:'Politique et société',vig:'img/themes/politique.jpg',subs:[{id:'geopolitique',nom:'Géopolitique'},{id:'institutions',nom:'Institutions et grands concepts'}]}
 ];
 
 /* Le « book » : une ligne par film (contrôlée au déploiement par outils/verifier_appli.py : vidéo VALIDÉE et cred).
@@ -265,7 +268,7 @@ const B=[
  {t:'Albert Camus',k:'Littérature · XXe siècle',cg:'CG-161',th:'arts philosophie',d:176,c:'#5e4a2c',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/camus.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/camus.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/camus.json',src:'Culture Workout',key:'1913 – 1960',
   kw:'absurde, Sisyphe, Le Mythe de Sisyphe, L’Étranger, Meursault, La Peste, Oran, Rambert, Résistance, Combat, Alger, Algérie, prix Nobel, révolte, solidarité, philosophie',
   r:'Né en 1913 en Algérie, Albert Camus grandit dans un quartier populaire d’Alger. Dans Le Mythe de Sisyphe (1942), il appelle absurde la confrontation entre notre besoin de sens et le silence du monde. La même année paraît L’Étranger. Résistant, il participe au journal clandestin Combat. Dans La Peste (1947), ses personnages répondent à l’absurde par la solidarité. Prix Nobel de littérature en 1957, il meurt en 1960 dans un accident de voiture.',
-  q:['Comment Camus appelle-t-il la confrontation entre notre besoin de sens et le silence du monde ?',['La révolte','L’absurde','La peste'],1]}
+  q:['Dans La Peste (1947), comment les personnages de Camus répondent-ils à l’absurde ?',['Par la révolte armée','Par la solidarité','Par l’indifférence'],1]}
 ];
 
 /* ======================================================================================================== DONNÉES */
@@ -325,8 +328,9 @@ const affiche=(b,cls='')=>`<div class="affiche ${cls}"><img src="${esc(b.poster)
 const vuTxt=b=>E.vu[b.id]?`<span class="vu">${SVG.coche}Vu</span>`:'';
 const carteFilm=b=>`<a class="film" href="#/film/${b.id}">${affiche(b)}<span class="t">${esc(b.t)}</span><span class="m">${duree(b.d)}</span></a>`;
 const ligneFilm=(b,hl)=>`<a class="ligne-film" href="#/film/${b.id}">${affiche(b,'nobadge')}<div><div class="t">${hl?hl(b.t):esc(b.t)}</div><div class="m"><span>${esc(b.k)}</span><span>${duree(b.d)}</span>${vuTxt(b)}</div></div></a>`;
+const typo=t=>esc(t).replace(/ ([?!:;»])/g,'\u202f$1').replace(/« /g,'«\u202f');   // espaces insécables (ponctuation double)
 const tuileTheme=(T,cls='')=>{const im=PAR_ID[T.img]&&T.films.includes(PAR_ID[T.img])?PAR_ID[T.img]:T.films[0];
- return `<a class="tuile ${cls}" href="#/theme/${T.id}"><div class="img"><img src="${esc(im.poster)}" alt="" loading="lazy"></div><span class="nom">${esc(T.nom)}</span><span class="nb">${pluriel(T.films.length,'film')}</span></a>`};
+ return `<a class="tuile ${cls}" href="#/theme/${T.id}"><div class="img${T.vig?' vig':''}"><img src="${esc(T.vig||im.poster)}" alt="" loading="lazy"></div><span class="nom">${esc(T.nom)}</span><span class="nb">${pluriel(T.films.length,'film')}</span></a>`};
 
 /* ======================================================================================================== VUES */
 const app=document.getElementById('app');
@@ -400,13 +404,14 @@ function vueSurprise(th){
 function vueFilm(id){
  const b=PAR_ID[id];if(!b)return vueIntrouvable('Ce film n’est pas (ou plus) disponible.');
  const T=themeDe(b.ths[0]?.split('/')[0]);const deja=E.quiz[id];
+ const replie=!!b.q&&deja==null;   // quiz avant le résumé : le résumé (qui contient la réponse) reste replié jusqu'à la réponse ou « Passer »
  const voisins=T?T.films.filter(x=>x.id!==id).slice(0,4):[];
  return bar({retour:true,retourTxt:'Retour',titre:''})+`
  <div class="lecteur"><video id="video" src="${esc(b.mp4)}" poster="${esc(b.poster)}" controls playsinline preload="metadata" data-id="${b.id}"></video></div>
  <div class="fiche-tete"><div class="k">${esc(b.k)}</div><h1>${esc(b.t)}</h1>
   <div class="m"><span>${duree(b.d)}</span>${T?`<a href="#/theme/${T.id}" style="text-decoration:underline">${esc(T.nom)}</a>`:''}${vuTxt(b)}</div></div>
- <section class="retenir"><h2>À retenir${ringBR(22)}</h2><p>${esc(b.r)}</p>${b.key?`<div class="cle">${ringTL(20)}<span>${esc(b.key)}</span></div>`:''}</section>
- ${b.q?`<section class="quiz"><h2>Quiz</h2><p class="q">${esc(b.q[0])}</p><div class="opts" data-id="${b.id}">${b.q[1].map((o,j)=>`<button class="opt${deja!=null?(j===b.q[2]?' ok':j===deja?' ko':''):''}" data-j="${j}"${deja!=null?' disabled':''}>${esc(o)}${deja!=null&&j===b.q[2]?`<span class="vu">${SVG.coche}</span>`:''}</button>`).join('')}</div><p class="res">${deja!=null?(deja===b.q[2]?'Bonne réponse.':'La bonne réponse : '+esc(b.q[1][b.q[2]])+'.'):''}</p></section>`:''}
+ ${b.q?`<section class="quiz"><h2>Quiz</h2><p class="q">${typo(b.q[0])}</p><div class="opts" data-id="${b.id}">${b.q[1].map((o,j)=>`<button class="opt${deja!=null?(j===b.q[2]?' ok':j===deja?' ko':''):''}" data-j="${j}"${deja!=null?' disabled':''}>${esc(o)}${deja!=null&&j===b.q[2]?`<span class="vu">${SVG.coche}</span>`:''}</button>`).join('')}</div><p class="res">${deja!=null?(deja===b.q[2]?'Bonne réponse.':'La bonne réponse\u202f: '+esc(b.q[1][b.q[2]])+'.'):''}</p>${replie?`<button class="lien passer" data-act="resume" aria-controls="resume" aria-expanded="false">Passer au résumé</button>`:''}</section>`:''}
+ <section class="retenir${replie?' replie':''}"><h2>À retenir${ringBR(22)}</h2><p class="attente"${replie?'':' hidden'}>Le résumé s’affiche après ta réponse au quiz.</p><p id="resume"${replie?' hidden':''}>${typo(b.r)}</p></section>
  <div class="credits-l">${b.cred?`<button class="lien" data-act="credits" data-cred="${esc(b.cred)}" data-t="${esc(b.t)}">Sources et crédits</button>`:''}<span class="src">Production ${esc(b.src)}</span></div>
  ${voisins.length?`<h2 class="h-sec">Dans le même thème</h2><div class="films">${voisins.map(carteFilm).join('')}</div>`:''}`;
 }
@@ -432,6 +437,9 @@ function rendre(){
  if(v){v.addEventListener('ended',()=>{marquerVu(v.dataset.id);majVu()});
   v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration-0.6){marquerVu(v.dataset.id);majVu()}})}
 }
+function deplier(focus){const r=document.getElementById('resume');if(!r)return;r.hidden=false;
+ const at=document.querySelector('.retenir .attente');if(at)at.hidden=true;document.querySelector('.retenir')?.classList.remove('replie');
+ const p=document.querySelector('.quiz .passer');if(p)p.remove();if(focus){r.setAttribute('tabindex','-1');r.focus({preventScroll:true});r.closest('.retenir').scrollIntoView({behavior:'smooth',block:'start'})}}
 function majVu(){const m=document.querySelector('.fiche-tete .m');if(m&&!m.querySelector('.vu'))m.insertAdjacentHTML('beforeend',`<span class="vu">${SVG.coche}Vu</span>`);}
 function lire(id,paquet){
  if(paquet)sousLePaquet(id);
@@ -450,9 +458,10 @@ app.addEventListener('click',e=>{
  const o=e.target.closest('.opt');
  if(o&&!o.disabled){const box=o.closest('.opts'),id=box.dataset.id,b=PAR_ID[id],j=+o.dataset.j;E.quiz[id]=j;sauver();
   box.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===b.q[2]){x.classList.add('ok');x.insertAdjacentHTML('beforeend',`<span class="vu">${SVG.coche}</span>`)}else if(x===o)x.classList.add('ko')});
-  box.nextElementSibling.textContent=j===b.q[2]?'Bonne réponse.':'La bonne réponse : '+b.q[1][b.q[2]]+'.';return}
+  box.nextElementSibling.textContent=j===b.q[2]?'Bonne réponse.':'La bonne réponse\u202f: '+b.q[1][b.q[2]]+'.';deplier();return}
  if(!a)return;const act=a.dataset.act;
  if(act==='retour'){e.preventDefault();retour()}
+ else if(act==='resume'){deplier(true)}
  else if(act==='autre'){const th=a.dataset.th||null;if(restants(th).length===1)dernier[th||'']=a.dataset.id;sousLePaquet(a.dataset.id);rendre()}
  else if(act==='lire'){e.preventDefault();lire(a.dataset.id,a.dataset.paquet)}
  else if(act==='effacer'){const i=document.getElementById('q');i.value='';rechercher('');history.replaceState(null,'','#/explorer?q=');i.focus()}

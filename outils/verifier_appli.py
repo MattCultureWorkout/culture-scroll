@@ -75,8 +75,9 @@ def main(out):
     for f in ('index.html', '.nojekyll'):
         if os.path.exists(f):
             shutil.copy2(f, f'{out}/{f}')
-    if os.path.isdir('videos'):
-        shutil.copytree('videos', f'{out}/videos', dirs_exist_ok=True)
+    for d in ('videos', 'img'):   # img/ : vignettes des thèmes (sources dans img/themes/sources.json)
+        if os.path.isdir(d):
+            shutil.copytree(d, f'{out}/{d}', dirs_exist_ok=True)
     print('site prêt')
 
 

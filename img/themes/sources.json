@@ -1,0 +1,50 @@
+{
+ "note": "Vignettes des thèmes de l’accueil : recadrages de ressources VÉRIFIÉ du registre (statut au 31/12/2026). Refaire avec outils/vignettes_themes.py.",
+ "vignettes": {
+  "sciences": {
+   "id": "ILL-0055",
+   "titre": "Mimus parvulus (moqueur des Galápagos), Birds pl. 18, The Zoology of the Voyage of H.M.S. Beagle, partie 3",
+   "auteur": "John Gould (dessin) ; Elizabeth Gould (lithographie)",
+   "licence": "Domaine public",
+   "credit": "John et Elizabeth Gould · Mimus parvulus · 1839 · The Zoology of the Voyage of H.M.S. Beagle (Birds, pl. 18) · Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:Mimus_parvulus.jpg",
+   "fichier": "f1:fichiers/ILL-0055.jpg",
+   "cadrage": {
+    "centre_x": 0.5,
+    "centre_y": 0.47,
+    "cote": 0.8
+   },
+   "raison": "Le moqueur des Galápagos, recadré à l’intérieur de la planche (fond gris de l’affiche de Darwin écarté)"
+  },
+  "economie": {
+   "id": "PHO-0012",
+   "titre": "Chariots de supermarché, la nuit",
+   "auteur": "Clark Young clark1",
+   "licence": "CC0-1.0",
+   "credit": "Chariots de supermarché, la nuit · photo Clark Young clark1 (CC0)",
+   "source": "https://commons.wikimedia.org/wiki/File%3AClark_Young_2016-09-30_%28Unsplash_ueZXMrZFFKQ%29.jpg",
+   "fichier": "f1:fichiers/PHO-0012.jpg",
+   "cadrage": {
+    "centre_x": 0.78,
+    "centre_y": 0.62,
+    "cote": 0.4
+   },
+   "raison": "Les chariots, sujet de l’affiche de L’inflation, recadrés pour être reconnus"
+  },
+  "politique": {
+   "id": "PHO-0072",
+   "titre": "Le mur de Berlin en février 1990 (démolition par les passants)",
+   "auteur": "John Zukowsky",
+   "licence": "Domaine public",
+   "credit": "Library of Congress, Prints & Photographs Division, John Zukowsky photograph collection · Berlin, 1990",
+   "source": "https://www.loc.gov/item/2021648504/",
+   "fichier": "f1:fichiers/PHO-0072.jpg",
+   "cadrage": {
+    "centre_x": 0.5,
+    "centre_y": 0.37,
+    "cote": 1.0
+   },
+   "raison": "Le mur de Berlin en 1990 (gardes sur le mur, passants qui le démolissent) ; image de La guerre froide"
+  }
+ }
+}
