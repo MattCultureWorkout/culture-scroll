@@ -126,6 +126,8 @@ h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.015em}
 .puce.on{background:var(--noir);color:#fff}
 .theme-tete{margin:4px var(--pad) 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px}
 .theme-actions{margin:18px var(--pad) 26px}
+.theme-actions .btn{white-space:nowrap;padding:0 14px}
+@media (max-width:380px){.theme-actions .btn{font-size:15px}}
 
 /* surprends-moi */
 .tirage{padding:4px var(--pad) 0;display:flex;flex-direction:column;align-items:stretch}
@@ -222,7 +224,11 @@ const THEMES=[
    cg : numéro du corpus ; th : thème/sous-thème (plusieurs séparés par une espace, le premier est le principal) ;
    d : durée en secondes ; kw : personnages et mots-clés pour la recherche ; q : question de quiz [question, choix, bonne réponse]. */
 const B=[
- {t:'Jules César',k:'Histoire · Antiquité',cg:'CG-004',th:'histoire/antiquite',d:207,c:'#6b1f24',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/jules-cesar.json',src:'Culture Workout',key:'44 av. J.-C.',
+ {t:'Le canal de Suez',k:'Histoire · Géographie',th:'histoire/monde politique/geopolitique',d:161,c:'#1f4e5f',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/suez.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/suez.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/suez.json',src:'Culture Workout',key:'1869',
+  kw:'canal de Suez, Égypte, isthme, Méditerranée, mer Rouge, Ferdinand de Lesseps, Saïd Pacha, Port-Saïd, route du Cap, Nasser, nationalisation, crise de Suez, 1956, guerre des Six Jours, Ever Given, commerce mondial, pétrole',
+  r:'Avant le canal, les navires allant d’Europe en Asie contournaient l’Afrique par le cap de Bonne-Espérance. Ouvert en 1869 à travers l’isthme de Suez, entre la Méditerranée et la mer Rouge, le canal raccourcit la route maritime entre l’Europe et l’Asie. En 1956, Nasser nationalise la Compagnie du canal ; après la crise de Suez, l’Égypte garde la maîtrise du passage. Fermé de 1967 à 1975, il reste aujourd’hui l’un des principaux points de passage du commerce mondial : le pétrole du Golfe et les marchandises d’Asie y transitent vers l’Europe.',
+  q:['En quelle année le canal de Suez est-il ouvert ?',['1859','1869','1956'],1]},
+ {t:'Jules César',k:'Histoire · Antiquité',cg:'CG-004',th:'histoire/antiquite',d:211,c:'#6b1f24',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/jules-cesar.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/jules-cesar.json',src:'Culture Workout',key:'44 av. J.-C.',
   kw:'Rome, République romaine, Gaule, Vercingétorix, Alésia, guerre civile, dictateur, Octave, Auguste, Empire romain',
   r:'Général et homme politique romain du Ier siècle av. J.-C., Jules César conquiert la Gaule (58-52 av. J.-C.) et bat Vercingétorix à Alésia. Il s’empare du pouvoir à Rome à la suite d’une guerre civile. Nommé dictateur à vie, il est assassiné en 44 av. J.-C. Il n’a jamais été empereur, mais il ouvre la voie à l’Empire : son héritier Octave devient Auguste en 27 av. J.-C.'},
  {t:'La Révolution française',k:'Histoire · XVIIIe siècle',cg:'CG-020',th:'histoire/france',d:292,c:'#2b3a6b',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/revolution.mp4',poster:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/revolution.jpg',cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/revolution.json',src:'Culture Workout',key:'1789 – 1799',
